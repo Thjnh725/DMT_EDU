@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="751b05b531c84274bdb400b3853ffda6" Name="Diagram1">
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.ACTIVITY_LOGS" Width="1.5" PointX="5.25" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.ASSIGNMENTS" Width="1.5" PointX="5.25" PointY="29.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.ATTENDANCE" Width="1.5" PointX="8.25" PointY="29.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.BACKUP_HISTORY" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.CLASS_SESSIONS" Width="1.5" PointX="9.75" PointY="68.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.CLASSES" Width="1.5" PointX="7.5" PointY="67.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.COURSES" Width="1.5" PointX="5.25" PointY="63.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.ENROLLMENTS" Width="1.5" PointX="7.5" PointY="55.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.EXPENSES" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.GRADES" Width="1.5" PointX="8.25" PointY="25.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.MATERIALS" Width="1.5" PointX="8.25" PointY="33.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.NEWS" Width="1.5" PointX="5.25" PointY="40.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.NOTIFICATIONS" Width="1.5" PointX="5.25" PointY="44.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.PAYMENTS" Width="1.5" PointX="5.25" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.ROLES" Width="1.5" PointX="0.75" PointY="30" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.STAFF" Width="1.5" PointX="5.25" PointY="53.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.STUDENTS" Width="1.5" PointX="5.25" PointY="56.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.SUBJECTS" Width="1.5" PointX="3" PointY="64" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.SUBMISSIONS" Width="1.5" PointX="7.5" PointY="41.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.SURVEY_QUESTIONS" Width="1.5" PointX="13.5" PointY="29.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.SURVEY_RESPONSES" Width="1.5" PointX="5.25" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.SURVEYS" Width="1.5" PointX="11.25" PointY="29" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.SYSTEM_SETTINGS" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.TEACHERS" Width="1.5" PointX="5.25" PointY="68.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMT_EDUCATION_SYSTEMModel.USERS" Width="1.5" PointX="3" PointY="27.875" IsExpanded="true" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ACTIVITY_LOGS_USERS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ASSIGNMENTS_CLASSES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ASSIGNMENTS_CREATED_BY" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SUBMISSIONS_ASSIGNMENTS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ATTENDANCE_ENROLLMENTS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ATTENDANCE_MARKED_BY" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ATTENDANCE_SESSIONS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_CLASS_SESSIONS_CLASSES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_CLASSES_COURSES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_CLASSES_TEACHERS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ENROLLMENTS_CLASSES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_MATERIALS_CLASSES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SURVEYS_CLASSES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_COURSES_SUBJECTS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SURVEYS_COURSES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_ENROLLMENTS_STUDENTS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_GRADES_ENROLLMENTS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_PAYMENTS_ENROLLMENTS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_GRADES_GRADED_BY" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_MATERIALS_UPLOADED_BY" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_NEWS_AUTHOR" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_NOTIFICATIONS_USERS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_PAYMENTS_PROCESSED_BY" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_USERS_ROLES" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_STAFF_USERS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_STUDENTS_USERS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SUBMISSIONS_STUDENTS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SUBMISSIONS_GRADED_BY" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SURVEY_QUESTIONS_SURVEYS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SURVEY_RESPONSES_QUESTIONS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SURVEY_RESPONSES_SURVEYS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SURVEY_RESPONSES_USERS" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_SURVEYS_CREATED_BY" ManuallyRouted="false" />
+        <AssociationConnector Association="DMT_EDUCATION_SYSTEMModel.FK_TEACHERS_USERS" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

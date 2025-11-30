@@ -1,0 +1,94 @@
+﻿@{
+    ViewBag.Title = "Bảo trì hệ thống";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="col-md-6">
+    <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-primary text-white fw-bold">
+            <i class="fas fa-tasks me-2"></i> Kế hoạch sao lưu (Backup Plan)
+        </div>
+        <div class="card-body">
+            <div class="alert alert-light border mb-4">
+                <h6 class="fw-bold text-dark"><i class="fas fa-calendar-alt text-primary"></i> Chiến lược đề xuất:</h6>
+                <ul class="mb-0 small text-muted ps-3">
+                    <li><strong>Full Backup:</strong> Thực hiện hàng tuần (Chủ nhật).</li>
+                    <li><strong>Differential:</strong> Thực hiện hàng ngày (20:00).</li>
+                    <li><strong>Transaction Log:</strong> Thực hiện mỗi 4 giờ.</li>
+                </ul>
+            </div>
+
+            <p class="fw-bold mb-2">Thực hiện thủ công:</p>
+
+            <div class="d-grid gap-2">
+                <form action="/Admin/CreateBackup" method="post">
+                    <input type="hidden" name="type" value="FULL" />
+                    <button type="submit" class="btn btn-danger w-100 text-start p-3 shadow-sm border-0">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-white text-danger rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">FULL BACKUP (Đầy đủ)</div>
+                                <div class="small text-white-50">Sao lưu toàn bộ dữ liệu. File lớn nhất.</div>
+                            </div>
+                        </div>
+                    </button>
+                </form>
+
+                <div class="row g-2">
+                    <div class="col-6">
+                        <form action="/Admin/CreateBackup" method="post">
+                            <input type="hidden" name="type" value="DIFF" />
+                            <button type="submit" class="btn btn-warning w-100 text-start p-3 shadow-sm border-0 h-100 text-dark">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-adjust fa-2x me-2 opacity-50"></i>
+                                    <div>
+                                        <div class="fw-bold">DIFF</div>
+                                        <div class="small" style="font-size: 0.7rem;">Chỉ lưu thay đổi</div>
+                                    </div>
+                                </div>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="col-6">
+                        <form action="/Admin/CreateBackup" method="post">
+                            <input type="hidden" name="type" value="LOG" />
+                            <button type="submit" class="btn btn-info w-100 text-start p-3 shadow-sm border-0 h-100 text-white">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-file-signature fa-2x me-2 opacity-50"></i>
+                                    <div>
+                                        <div class="fw-bold">LOG</div>
+                                        <div class="small text-white-50" style="font-size: 0.7rem;">Nhật ký giao dịch</div>
+                                    </div>
+                                </div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    <i class="fas fa-history me-2"></i> Phục hồi (Restore)
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Khôi phục dữ liệu từ file .bak. <span class="text-danger fw-bold">Lưu ý: Hệ thống sẽ ngoại tuyến trong quá trình này.</span></p>
+                    <div class="input-group mb-3">
+                        <input type="file" class="form-control">
+                    </div>
+                    <button class="btn btn-warning w-100 py-2 fw-bold disabled" title="Chức năng này thực hiện tốt nhất trên SSMS">
+                        <i class="fas fa-upload me-2"></i> Phục hồi dữ liệu
+                    </button>
+                    <small class="text-danger mt-2 d-block">* Vui lòng sử dụng SQL Management Studio để Restore an toàn.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

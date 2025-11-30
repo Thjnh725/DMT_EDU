@@ -1,0 +1,451 @@
+﻿@model IEnumerable<DMT_EDUCATION.Models.BACKUP_HISTORY>
+
+@{
+    ViewBag.Title = "Quản lý Sao lưu & Phục hồi";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    /* CSS RIÊNG CHO TRANG BACKUP */
+    .backup-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        height: 100%;
+        transition: transform 0.2s;
+        overflow: hidden;
+    }
+
+        .backup-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .card-header-custom {
+        padding: 15px 20px;
+        font-weight: 700;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(45deg, #4e73df, #224abe);
+    }
+
+    .bg-gradient-warning {
+        background: linear-gradient(45deg, #f6c23e, #dda20a);
+    }
+
+    /* Nút Backup to đẹp */
+    .btn-backup-option {
+        border: 2px solid transparent;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: left;
+        transition: all 0.3s;
+        background: #f8f9fa;
+        color: #5a5c69;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+        .btn-backup-option:hover {
+            background: white;
+            border-color: #4e73df;
+            box-shadow: 0 5px 15px rgba(78, 115, 223, 0.15);
+            color: #4e73df;
+        }
+
+    .icon-box {
+        width: 45px;
+        height: 45px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-right: 15px;
+        flex-shrink: 0;
+    }
+
+    /* Màu sắc icon */
+    .icon-full {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .icon-diff {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .icon-log {
+        background: #dbeafe;
+        color: #2563eb;
+    }
+
+    /* Bảng lịch sử */
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        padding: 0;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        margin-top: 30px;
+        overflow: hidden;
+    }
+
+    .table thead th {
+        background: #f8f9fc;
+        color: #858796;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        border-bottom: 1px solid #e3e6f0;
+        padding: 15px;
+    }
+
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+        color: #5a5c69;
+        font-size: 0.9rem;
+    }
+
+    /* Badges */
+    .badge-type {
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .badge-FULL {
+        background: #ffebeb;
+        color: #e74a3b;
+        border: 1px solid #e74a3b;
+    }
+
+    .badge-DIFF {
+        background: #fff8b3;
+        color: #856404;
+        border: 1px solid #ffc107;
+    }
+
+    .badge-LOG {
+        background: #e8f0fe;
+        color: #4e73df;
+        border: 1px solid #4e73df;
+    }
+
+    .status-success {
+        color: #1cc88a;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .status-fail {
+        color: #e74a3b;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* Nút hành động nhỏ */
+    .action-btn {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        margin-left: 5px;
+    }
+
+    .btn-restore-action {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+        .btn-restore-action:hover {
+            background: #ffc107;
+            color: white;
+            transform: rotate(-20deg);
+        }
+
+    .btn-delete-action {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+        .btn-delete-action:hover {
+            background: #dc3545;
+            color: white;
+        }
+</style>
+
+<div class="container-fluid p-0">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold text-dark m-0"><i class="fas fa-server me-2"></i>Bảo trì hệ thống</h4>
+            <p class="text-muted small m-0">Quản lý sao lưu và phục hồi cơ sở dữ liệu (Disaster Recovery)</p>
+        </div>
+        <div>
+            <span class="badge bg-white text-dark border p-2">
+                <i class="fas fa-database text-primary"></i> Database: DMT_EDUCATION_SYSTEM
+            </span>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 border-start border-success border-5">
+            <i class="fas fa-check-circle fa-lg me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 border-start border-danger border-5">
+            <i class="fas fa-exclamation-triangle fa-lg me-2"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="backup-card">
+                <div class="card-header-custom bg-gradient-primary">
+                    <i class="fas fa-tasks fa-lg"></i> Kế hoạch & Thực hiện Sao lưu
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <div class="alert alert-primary bg-opacity-10 border-0 mb-4">
+                        <h6 class="fw-bold text-primary"><i class="fas fa-clipboard-list"></i> Chiến lược sao lưu đề xuất:</h6>
+                        <ul class="mb-0 small text-muted ps-3">
+                            <li class="mb-1"><strong>Full Backup:</strong> Thực hiện hàng tuần (Chủ nhật) để lưu toàn bộ dữ liệu.</li>
+                            <li class="mb-1"><strong>Differential:</strong> Thực hiện hàng ngày (20:00) để lưu thay đổi trong ngày.</li>
+                            <li><strong>Log Backup:</strong> Thực hiện mỗi 4 giờ để đảm bảo an toàn.</li>
+                        </ul>
+                    </div>
+
+                    <p class="fw-bold text-dark mb-3">Chọn loại sao lưu để thực hiện ngay:</p>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <form action="/Admin/CreateBackup" method="post">
+                                <input type="hidden" name="type" value="FULL" />
+                                <button type="submit" class="btn-backup-option">
+                                    <div class="icon-box icon-full"><i class="fas fa-archive"></i></div>
+                                    <div>
+                                        <div class="fw-bold text-dark">FULL BACKUP (Đầy đủ)</div>
+                                        <div class="small text-muted">Sao lưu toàn bộ dữ liệu. File dung lượng lớn nhất.</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right ms-auto text-muted"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="col-md-6">
+                            <form action="/Admin/CreateBackup" method="post">
+                                <input type="hidden" name="type" value="DIFF" />
+                                <button type="submit" class="btn-backup-option h-100">
+                                    <div class="icon-box icon-diff"><i class="fas fa-clone"></i></div>
+                                    <div>
+                                        <div class="fw-bold text-dark">DIFFERENTIAL</div>
+                                        <div class="small text-muted">Chỉ lưu thay đổi</div>
+                                    </div>
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="col-md-6">
+                            <form action="/Admin/CreateBackup" method="post">
+                                <input type="hidden" name="type" value="LOG" />
+                                <button type="submit" class="btn-backup-option h-100">
+                                    <div class="icon-box icon-log"><i class="fas fa-file-signature"></i></div>
+                                    <div>
+                                        <div class="fw-bold text-dark">TRANS LOG</div>
+                                        <div class="small text-muted">Nhật ký giao dịch</div>
+                                    </div>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="backup-card border-0 shadow-sm h-100">
+                <div class="card-header-custom bg-gradient-warning text-dark">
+                    <i class="fas fa-microchip fa-lg"></i> Restore Console
+                </div>
+                <div class="card-body p-4 bg-white">
+
+                    <h6 class="fw-bold text-muted text-uppercase small mb-3">Quy trình xử lý hiện tại</h6>
+
+                    <div class="process-container d-flex justify-content-between align-items-center mb-4 text-center position-relative">
+                        <div class="process-line"></div>
+
+                        <div class="process-step">
+                            <div class="step-icon bg-success text-white shadow-sm">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="step-label">Database<br><span class="text-success fw-bold">Online</span></div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-icon bg-light text-muted border">
+                                <i class="fas fa-user-lock"></i>
+                            </div>
+                            <div class="step-label">Chế độ<br>Single User</div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="step-icon bg-light text-muted border">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="step-label">Restore<br>Data</div>
+                        </div>
+                    </div>
+
+                    <div class="upload-zone p-4 text-center border rounded bg-light mb-3">
+                        <form action="/Admin/UploadAndRestore" method="post" enctype="multipart/form-data" onsubmit="return confirmUploadRestore()">
+                            <div class="mb-3">
+                                <i class="fas fa-cloud-upload-alt fa-3x text-warning mb-2"></i>
+                                <h6 class="fw-bold text-dark">Nạp dữ liệu từ bên ngoài</h6>
+                                <p class="text-muted small mb-3">Kéo thả file .bak hoặc chọn từ máy tính</p>
+                            </div>
+
+                            <input type="file" name="backupFile" id="fileInput" class="form-control mb-3" accept=".bak" required>
+
+                            <button type="submit" class="btn btn-warning w-100 fw-bold shadow-sm">
+                                <i class="fas fa-bolt me-2"></i> Kích hoạt Phục hồi
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="d-flex justify-content-between small text-muted bg-white border rounded p-2">
+                        <span><i class="fas fa-hdd me-1"></i> Disk: D:\Data</span>
+                        <span><i class="fas fa-database me-1"></i> Engine: SQL Server</span>
+                        <span class="text-success"><i class="fas fa-wifi me-1"></i> Ready</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    <div class="table-container">
+        <div class="p-3 border-bottom bg-white d-flex justify-content-between align-items-center">
+            <h6 class="m-0 fw-bold text-primary"><i class="fas fa-clock me-2"></i>Lịch sử sao lưu gần đây</h6>
+            <button class="btn btn-sm btn-light border" onclick="location.reload()"><i class="fas fa-sync-alt"></i> Làm mới</button>
+        </div>
+
+        <table class="table mb-0 table-hover">
+            <thead>
+                <tr>
+                    <th>Tên File / Đường dẫn</th>
+                    <th>Loại</th>
+                    <th>Thời gian tạo</th>
+                    <th>Kích thước</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-file-archive fa-2x text-secondary me-3 opacity-50"></i>
+                                    <div>
+                                        <span class="fw-bold text-dark d-block">@item.BACKUP_NAME</span>
+                                        <span class="small text-muted" title="@item.BACKUP_PATH">
+                                            ... @(item.BACKUP_PATH.Length > 40 ? item.BACKUP_PATH.Substring(item.BACKUP_PATH.Length - 40) : item.BACKUP_PATH)
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-type badge-@item.BACKUP_TYPE">@item.BACKUP_TYPE</span>
+                            </td>
+                            <td>
+                                <div class="fw-bold">@item.STARTED_AT.Value.ToString("dd/MM/yyyy")</div>
+                                <div class="small text-muted">@item.STARTED_AT.Value.ToString("HH:mm:ss")</div>
+                            </td>
+                            <td>
+                                @{
+                                    double sizeMB = (item.BACKUP_SIZE ?? 0) / 1024.0 / 1024.0;
+                                }
+                                @if (sizeMB > 0)
+                                {<strong>@sizeMB.ToString("0.00") MB</strong> }
+                            else
+                            { <span class="text-muted">-</span>}
+                            </td>
+                            <td>
+                                @if (item.STATUS == "COMPLETED")
+                                {
+                                    <span class="status-success"><i class="fas fa-check-circle"></i> Thành công</span>
+                                }
+                                else
+                                {
+                                    <span class="status-fail"><i class="fas fa-times-circle"></i> Thất bại</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (item.STATUS == "COMPLETED")
+                                {
+                                    <form action="/Admin/RestoreDatabase" method="post" id="restoreForm_@item.ID" style="display:inline;">
+                                        <input type="hidden" name="id" value="@item.ID" />
+                                        <button type="button" onclick="confirmRestore(@item.ID, '@item.BACKUP_TYPE')" class="action-btn btn-restore-action" title="Phục hồi">
+                                            <i class="fas fa-history"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <button class="action-btn btn-delete-action" title="Xóa lịch sử (Chưa làm)"><i class="far fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="80" class="mb-3 opacity-50">
+                            <p class="text-muted">Chưa có dữ liệu sao lưu nào.</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function confirmRestore(id, type) {
+        if (type === 'LOG' || type === 'DIFF') {
+            alert("Lưu ý: Để phục hồi bản " + type + ", bạn cần phục hồi bản FULL gần nhất trước đó. Trong đồ án này hệ thống sẽ tự động xử lý (giả lập).");
+        }
+
+        if (confirm("⚠️ CẢNH BÁO NGUY HIỂM!\n\nBạn sắp phục hồi dữ liệu về phiên bản cũ.\n\n- Dữ liệu hiện tại sẽ bị MẤT HOÀN TOÀN.\n- Hệ thống sẽ đăng xuất sau khi phục hồi.\n\nBạn có chắc chắn muốn tiếp tục không?")) {
+            // Hiệu ứng loading giả lập cho chuyên nghiệp
+            var btn = event.currentTarget;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            document.getElementById('restoreForm_' + id).submit();
+        }
+    }
+</script>

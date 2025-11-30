@@ -1,0 +1,308 @@
+﻿@model IEnumerable<DMT_EDUCATION.Models.CLASSES>
+
+@{
+    ViewBag.Title = "Quản lý lớp học";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    /* CSS GIỮ NGUYÊN NHƯ CŨ (ĐÃ CHUẨN) */
+    .toolbar-container {
+        background: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        margin-bottom: 25px;
+    }
+
+    .search-input {
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        padding-left: 35px;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 25px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .class-card {
+        background: white;
+        border: 1px solid #f1f5f9;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-color: #e2e8f0;
+        }
+
+    .card-header-custom {
+        padding: 20px 20px 10px;
+        border-bottom: none;
+    }
+
+    .class-code {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .course-name {
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .card-body-custom {
+        padding: 10px 20px;
+        flex-grow: 1;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+        .info-row i {
+            width: 25px;
+            color: #94a3b8;
+        }
+
+    .progress-wrapper {
+        margin-top: 15px;
+    }
+
+    .progress {
+        height: 6px;
+        border-radius: 10px;
+        background-color: #f1f5f9;
+    }
+
+    .progress-text {
+        font-size: 0.8rem;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+    }
+
+    .card-footer-custom {
+        padding: 15px 20px;
+        border-top: 1px dashed #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .bg-active {
+        background-color: #dcfce7;
+        color: #166534;
+    }
+
+    .bg-planning {
+        background-color: #fef9c3;
+        color: #854d0e;
+    }
+
+    .bg-closed {
+        background-color: #f1f5f9;
+        color: #64748b;
+    }
+
+    /* Nút xóa nằm góc phải footer */
+    .delete-btn-wrapper {
+        margin-left: 10px;
+    }
+</style>
+
+<div class="container-fluid p-0">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-dark">Quản lý lớp học</h4>
+        <a href="/Admin/CreateClass" class="btn btn-primary fw-bold px-4">
+            <i class="fas fa-plus me-2"></i> Thêm lớp học
+        </a>
+    </div>
+
+    <form action="/Admin/Classes" method="get" class="toolbar-container">
+        <div class="row g-3">
+            <div class="col-md-5 position-relative">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" name="search" value="@ViewBag.CurrentSearch" class="form-control search-input" placeholder="Tìm kiếm theo tên lớp, khóa học, giảng viên...">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-light border w-100 fw-bold text-secondary">
+                    <i class="fas fa-filter me-2"></i> Lọc
+                </button>
+            </div>
+            <div class="col-md-2">
+                <select name="status" class="form-select border-light bg-light" onchange="this.form.submit()">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="ACTIVE" @(ViewBag.CurrentStatus == "ACTIVE" ? "selected" : "")>Đang diễn ra</option>
+                    <option value="PLANNING" @(ViewBag.CurrentStatus == "PLANNING" ? "selected" : "")>Sắp mở</option>
+                    <option value="COMPLETED" @(ViewBag.CurrentStatus == "COMPLETED" ? "selected" : "")>Đã kết thúc</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="courseId" class="form-select border-light bg-light" onchange="this.form.submit()">
+                    <option value="">Tất cả khóa học</option>
+                    @if (ViewBag.CourseList != null)
+                    {
+                        foreach (var c in ViewBag.CourseList)
+                        {
+                            <option value="@c.ID" @(ViewBag.CurrentCourse == c.ID ? "selected" : "")>@c.NAME</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            var statsDict = ViewBag.ClassStats as Dictionary<int, DMT_EDUCATION.Controllers.ClassStats>;
+            var stats = statsDict != null && statsDict.ContainsKey(item.ID) ? statsDict[item.ID] : new DMT_EDUCATION.Controllers.ClassStats();
+            <div class="col-md-4 col-xl-4">
+                <div class="class-card">
+                    <div class="card-header-custom">
+                        <div class="class-code">@item.NAME</div>
+                        <div class="course-name">@item.COURSES.NAME</div>
+                    </div>
+
+                    <div class="card-body-custom">
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div class="info-row" title="Phòng học">
+                                    <i class="far fa-building"></i>
+                                    <span>Phòng: @(item.CLASSROOM ?? "Chưa xếp")</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="info-row" title="Sĩ số">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>@item.CURRENT_STUDENTS / @item.CAPACITY HS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div class="info-row" title="Lịch học">
+                                    <i class="far fa-calendar-alt"></i>
+                                    <span>
+                                        @{
+                                            string days = item.SCHEDULE_DAYS ?? "";
+                                            days = days.Replace("MONDAY", "T2").Replace("TUESDAY", "T3").Replace("WEDNESDAY", "T4")
+                                                       .Replace("THURSDAY", "T5").Replace("FRIDAY", "T6").Replace("SATURDAY", "T7").Replace("SUNDAY", "CN");
+                                        }
+                                        @days
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="info-row" title="Giờ học">
+                                    <i class="far fa-clock"></i>
+                                    <span>@item.SCHEDULE_TIME</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top border-light">
+                            <div>
+                                <small class="text-muted d-block">Giảng viên</small>
+                                <span class="fw-bold text-dark">@item.TEACHERS.USERS.FULL_NAME</span>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted d-block">Thời gian</small>
+                                <span class="fw-bold" style="font-size: 0.85rem">
+                                    @(item.START_DATE.HasValue ? item.START_DATE.Value.ToString("dd/MM") : "?") -
+                                    @(item.END_DATE.HasValue ? item.END_DATE.Value.ToString("dd/MM") : "?")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body-custom">
+                            <div class="progress-wrapper mt-3">
+                                <div class="d-flex justify-content-between mb-1" style="font-size: 0.8rem;">
+                                    <span class="text-muted">Tiến độ khóa học</span>
+                                    <span class="fw-bold text-success">@stats.Progress%</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: @stats.Progress%"></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 pt-2 border-top border-light d-flex justify-content-between align-items-center">
+                                <span class="text-muted small">Chuyên cần:</span>
+                                @if (stats.AttendanceRate > 80)
+                                {
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success">Cao: @stats.AttendanceRate%</span>
+                                }
+                                else if (stats.AttendanceRate > 50)
+                                {
+                                    <span class="badge bg-warning bg-opacity-10 text-warning border border-warning">TB: @stats.AttendanceRate%</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">Thấp: @stats.AttendanceRate%</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer-custom">
+                        @if (item.STATUS == "ACTIVE")
+                        {<span class="badge-status bg-active">Đang diễn ra</span> }
+                        else if (item.STATUS == "PLANNING")
+                        { <span class="badge-status bg-planning">Sắp mở</span> }
+                        else
+                        { <span class="badge-status bg-closed">Đã kết thúc</span>}
+
+                        <a href="#" class="text-decoration-none fw-bold small text-primary">
+                            <i class="far fa-calendar-check me-1"></i> Chi tiết
+                        </a>
+
+                        <div class="delete-btn-wrapper">
+                            <form action="/Admin/DeleteClass" method="post" id="deleteForm_@item.ID" style="display:inline;">
+                                <input type="hidden" name="id" value="@item.ID" />
+                                <button type="button" onclick="confirmDeleteClass(@item.ID, '@item.NAME')" class="btn btn-sm text-danger border-0 bg-transparent p-0" title="Xóa lớp này">
+                                    <i class="fas fa-trash-alt fa-lg"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function confirmDeleteClass(id, name) {
+        if (confirm("CẢNH BÁO: Bạn có chắc muốn xóa lớp '" + name + "' không?\n\nLưu ý: Chỉ xóa được lớp chưa có học sinh!")) {
+            document.getElementById('deleteForm_' + id).submit();
+        }
+    }
+</script>

@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - DMT Education</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar đẹp, có bóng đổ nhẹ */
+        .navbar {
+            padding: 12px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #4a4a4a !important;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                color: #dc3545 !important; /* Màu đỏ thương hiệu */
+            }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            background-color: #2d3436;
+            color: #dfe6e9;
+            padding: 50px 0 20px;
+        }
+
+            footer h5 {
+                color: white;
+                font-weight: 700;
+                margin-bottom: 20px;
+            }
+
+            footer a {
+                color: #b2bec3;
+                text-decoration: none;
+                transition: 0.3s;
+            }
+
+                footer a:hover {
+                    color: #ff7675;
+                }
+
+        /* Avatar trong menu */
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger d-flex align-items-center gap-2" href="/">
+                <i class="fas fa-graduation-cap fa-lg"></i>
+                <div style="line-height: 1.2;">
+                    DMT Education
+                    <span style="font-size: 11px; color: #999; display: block; font-weight: normal;">Nâng tầm tri thức</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Courses">Khóa học</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Giảng viên</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Lịch học</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Tin tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Liên hệ</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="text-secondary"><i class="fas fa-search"></i></a>
+
+                    @if (Session["UserID"] == null)
+                    {
+                        /* --- CHƯA ĐĂNG NHẬP --- */
+                        <a href="/Account/Login" class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm">
+                            <i class="far fa-user me-2"></i> Đăng nhập
+                        </a>
+                    }
+                    else
+                    {
+                        /* --- ĐÃ ĐĂNG NHẬP --- */
+                        <div class="dropdown">
+                            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-bold" data-bs-toggle="dropdown">
+                                <img src="@(Session["UserAvatar"] ?? "/Content/images/default-avatar.png")" class="user-avatar me-2">
+                                <span>@Session["UserName"]</span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                                <li class="px-3 py-2 text-muted small border-bottom">
+                                    Xin chào, <strong>@Session["UserName"]</strong>
+                                </li>
+
+                                @if (Session["UserRole"] != null && (int)Session["UserRole"] == 1)
+                                {
+                                    <li><a class="dropdown-item text-danger fw-bold" href="/Admin/Dashboard"><i class="fas fa-chart-line me-2"></i> Trang quản trị</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                }
+
+                                <li><a class="dropdown-item" href="#"><i class="far fa-id-card me-2"></i> Hồ sơ cá nhân</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-history me-2"></i> Lịch sử học tập</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-key me-2"></i> Đổi mật khẩu</a></li>
+
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li><a class="dropdown-item text-danger" href="/Account/Logout"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div style="padding-top: 76px;">
+        @RenderBody()
+    </div>
+
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-danger">DMT EDUCATION</h5>
+                    <p class="small text-muted">
+                        Hệ thống giáo dục hàng đầu với sứ mệnh nâng tầm tri thức Việt.
+                        Chúng tôi cam kết mang lại môi trường học tập chất lượng và hiện đại nhất.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-youtube fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-tiktok fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Liên kết</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/">Trang chủ</a></li>
+                        <li class="mb-2"><a href="#">Về chúng tôi</a></li>
+                        <li class="mb-2"><a href="#">Khóa học</a></li>
+                        <li class="mb-2"><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Hỗ trợ</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Trung tâm trợ giúp</a></li>
+                        <li class="mb-2"><a href="#">Điều khoản sử dụng</a></li>
+                        <li class="mb-2"><a href="#">Chính sách bảo mật</a></li>
+                        <li class="mb-2"><a href="#">Liên hệ tư vấn</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Liên hệ</h5>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Nguyễn Huệ, Quận 1, TP.HCM</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> 090 123 4567</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@dmt.edu.vn</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center small text-muted">
+                &copy; @DateTime.Now.Year DMT Education System. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

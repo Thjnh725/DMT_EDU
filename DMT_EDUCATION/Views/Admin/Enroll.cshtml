@@ -1,0 +1,57 @@
+﻿@model DMT_EDUCATION.Models.STUDENTS
+@{
+    ViewBag.Title = "Xếp lớp học viên";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">📚 Xếp lớp cho học viên</h5>
+        </div>
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-4 p-3 bg-light rounded">
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; font-size: 20px;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold m-0">@Model.USERS.FULL_NAME</h5>
+                    <p class="text-muted m-0 small">@Model.USERS.EMAIL</p>
+                </div>
+            </div>
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            <form action="/Admin/Enroll" method="post">
+                <input type="hidden" name="studentId" value="@Model.ID" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Chọn lớp học</label>
+                    @Html.DropDownList("ClassID", null, "--- Chọn lớp học ---", new { @class = "form-select", @required = "required" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Học phí (VNĐ)</label>
+                    <input type="number" name="fee" class="form-control" value="3000000">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Ghi chú</label>
+                    <textarea name="notes" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success fw-bold py-2">
+                        <i class="fas fa-check-circle me-2"></i> Xác nhận xếp lớp
+                    </button>
+                    <a href="/Admin/Students" class="btn btn-light text-secondary">Hủy bỏ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

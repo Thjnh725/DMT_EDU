@@ -1,0 +1,335 @@
+﻿@model IEnumerable<DMT_EDUCATION.Models.STUDENTS>
+
+@{
+    ViewBag.Title = "Quản lý học sinh";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    /* Toolbar */
+    .toolbar-container {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        margin-bottom: 20px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        position: relative;
+        flex-grow: 1;
+        min-width: 300px;
+    }
+
+    .search-input {
+        padding-left: 40px;
+        border-radius: 8px;
+        height: 42px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .filter-select {
+        height: 42px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        min-width: 180px;
+    }
+
+    /* Bảng dữ liệu */
+    .table-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        overflow: hidden;
+    }
+
+    .table thead th {
+        background: #f8fafc;
+        color: #64748b;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        padding: 15px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+        color: #334155;
+        font-size: 0.95rem;
+    }
+
+    /* Info Học sinh */
+    .student-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e0f2fe;
+        color: #0284c7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 12px;
+    }
+
+    .student-info h6 {
+        margin: 0;
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 0.95rem;
+    }
+
+    .student-sub {
+        font-size: 0.8rem;
+        color: #64748b;
+        display: block;
+    }
+
+    /* Badge trạng thái */
+    .badge-status {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .status-active {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-inactive {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    /* Nút thao tác */
+    .action-group {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    .btn-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        transition: 0.2s;
+        text-decoration: none;
+    }
+
+        .btn-icon:hover {
+            transform: translateY(-2px);
+        }
+
+    .btn-enroll {
+        background: #f3e8ff;
+        color: #9333ea;
+    }
+    /* Tím - Xếp lớp */
+    .btn-edit {
+        background: #f1f5f9;
+        color: #475569;
+    }
+    /* Xám - Sửa */
+    .btn-delete {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+    /* Đỏ - Xóa */
+</style>
+
+<div class="container-fluid p-0">
+
+    <div class="page-header">
+        <div>
+            <h4 class="fw-bold m-0 text-dark">Quản lý học sinh</h4>
+            <p class="text-muted small m-0">Tổng số: @(Model != null ? Model.Count() : 0) học sinh</p>
+        </div>
+        <a href="/Admin/CreateStudent" class="btn btn-danger fw-bold px-4 shadow-sm">
+            <i class="fas fa-user-plus me-2"></i> Thêm học sinh
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4">
+            <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form action="/Admin/Students" method="get" class="toolbar-container">
+        <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" name="search" value="@ViewBag.CurrentSearch" class="form-control search-input" placeholder="Tìm kiếm theo tên, email, SĐT...">
+        </div>
+
+        <select name="status" class="form-select filter-select" onchange="this.form.submit()">
+            <option value="all">-- Tất cả trạng thái --</option>
+            <option value="active" @(Request["status"] == "active" ? "selected" : "")>Đang học</option>
+            <option value="inactive" @(Request["status"] == "inactive" ? "selected" : "")>Đã nghỉ</option>
+        </select>
+
+        <select name="level" class="form-select filter-select" onchange="this.form.submit()">
+            <option value="all">-- Tất cả khối lớp --</option>
+            <option value="HIGH_SCHOOL" @(Request["level"] == "HIGH_SCHOOL" ? "selected" : "")>Trung học PT</option>
+            <option value="MIDDLE_SCHOOL" @(Request["level"] == "MIDDLE_SCHOOL" ? "selected" : "")>Trung học CS</option>
+        </select>
+    </form>
+
+    <div class="table-card">
+        <table class="table mb-0 table-hover">
+            <thead>
+                <tr>
+                    <th width="5%" class="text-center">#</th>
+                    <th width="30%">Thông tin học sinh</th>
+                    <th width="15%">Khối lớp</th>
+                    <th width="20%">Học vụ (GPA/Nợ)</th>
+                    <th width="15%">Trạng thái</th>
+                    <th width="15%" class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int i = 1;
+                    foreach (var item in Model)
+                    {
+                        // Lấy dữ liệu thống kê từ Controller (ViewBag)
+                        var statsDict = ViewBag.StudentStats as Dictionary<int, dynamic>;
+                        dynamic stats = statsDict != null && statsDict.ContainsKey(item.ID) ? statsDict[item.ID] : null;
+
+                        <tr>
+                            <td class="text-center fw-bold text-muted">@i</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="student-avatar">
+                                        @(item.USERS.FULL_NAME != null ? item.USERS.FULL_NAME.Substring(0, 1).ToUpper() : "?")
+                                    </div>
+                                    <div class="student-info">
+                                        <h6>@item.USERS.FULL_NAME</h6>
+                                        <span class="student-sub"><i class="far fa-envelope me-1"></i> @item.USERS.EMAIL</span>
+                                        <span class="student-sub"><i class="fas fa-phone-alt me-1"></i> @item.USERS.PHONE</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">
+                                    @(item.SCHOOL_LEVEL == "HIGH_SCHOOL" ? "Cấp 3" : (item.SCHOOL_LEVEL == "MIDDLE_SCHOOL" ? "Cấp 2" : "Chưa xếp"))
+                                </span>
+                            </td>
+
+                            <td>
+                                @if (stats != null)
+                                {
+                                    <div class="d-flex flex-column gap-1">
+                                        @if (stats.GPA > 0)
+                                        {
+                                            <span class="badge bg-info bg-opacity-10 text-info border border-info" style="width:fit-content">
+                                                GPA: @stats.GPA.ToString("0.0")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <small class="text-muted fst-italic">Chưa có điểm</small>
+                                        }
+
+                                        @if (stats.Debt > 0)
+                                        {
+                                            <span class="text-danger fw-bold small">
+                                                <i class="fas fa-exclamation-circle"></i> Nợ: @string.Format("{0:N0} đ", stats.Debt)
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-success fw-bold small">
+                                                <i class="fas fa-check-circle"></i> Đã đóng đủ
+                                            </span>
+                                        }
+                                    </div>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.USERS.STATUS == true)
+                                {
+                                    <span class="badge-status status-active"><i class="fas fa-check-circle"></i> Đang học</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status status-inactive"><i class="fas fa-times-circle"></i> Đã nghỉ</span>
+                                }
+                            </td>
+
+                            <td class="text-end">
+                                <div class="action-group">
+                                    <a href="/Admin/Enroll/@item.ID" class="btn-icon btn-enroll" title="Xếp lớp học">
+                                        <i class="fas fa-book-reader"></i>
+                                    </a>
+
+                                    <a href="#" class="btn-icon btn-edit" title="Chỉnh sửa (Demo)">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+
+                                    <form action="/Admin/DeleteStudent" method="post" id="deleteForm_@item.ID">
+                                        <input type="hidden" name="id" value="@item.ID" />
+                                        <button type="button" onclick="confirmDeleteStudent(@item.ID, '@item.USERS.FULL_NAME')" class="btn-icon btn-delete" title="Xóa hồ sơ">
+                                            <i class="far fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="fas fa-search fa-3x mb-3 opacity-25"></i><br>
+                            Không tìm thấy học sinh nào phù hợp.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function confirmDeleteStudent(id, name) {
+        if (confirm("CẢNH BÁO QUAN TRỌNG:\n\nBạn có chắc muốn xóa học sinh: " + name + "?\n\nHành động này sẽ xóa cả tài khoản User và lịch sử học tập liên quan.")) {
+            document.getElementById('deleteForm_' + id).submit();
+        }
+    }
+</script>

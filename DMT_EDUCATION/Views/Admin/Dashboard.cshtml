@@ -1,0 +1,257 @@
+﻿@using DMT_EDUCATION.Models
+@model List<ENROLLMENTS>
+
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .card-stat {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        height: 100%;
+    }
+
+        .card-stat h3 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #1e293b;
+        }
+
+        .card-stat p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+    .trend-up {
+        color: #10b981;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .icon-box {
+        width: 45px;
+        height: 45px;
+        background: #f1f5f9;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 1.2rem;
+    }
+
+    .activity-item {
+        padding: 15px 0;
+        border-bottom: 1px dashed #e2e8f0;
+        display: flex;
+        gap: 15px;
+    }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+    .activity-icon {
+        width: 35px;
+        height: 35px;
+        background: #dcfce7;
+        color: #10b981;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card-stat d-flex justify-content-between">
+            <div>
+                <p>Tổng số học sinh</p>
+                <h3>@ViewBag.TotalStudents</h3>
+                <span class="trend-up"><i class="fas fa-arrow-up"></i> 12.5%</span> <span class="text-muted" style="font-size: 0.75rem">So với tháng trước</span>
+            </div>
+            <div class="icon-box"><i class="fas fa-user-graduate"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-stat d-flex justify-content-between">
+            <div>
+                <p>Tổng số giáo viên</p>
+                <h3>@ViewBag.TotalTeachers</h3>
+                <span class="trend-up"><i class="fas fa-arrow-up"></i> 8.3%</span> <span class="text-muted" style="font-size: 0.75rem">So với tháng trước</span>
+            </div>
+            <div class="icon-box"><i class="fas fa-chalkboard-teacher"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-stat d-flex justify-content-between">
+            <div>
+                <p>Tổng số khóa học</p>
+                <h3>@ViewBag.TotalCourses</h3>
+                <span class="trend-up"><i class="fas fa-arrow-up"></i> 15.2%</span> <span class="text-muted" style="font-size: 0.75rem">So với tháng trước</span>
+            </div>
+            <div class="icon-box"><i class="fas fa-book-open"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-stat border-start border-warning border-5">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <span class="stat-label text-warning fw-bold">Công nợ phải thu</span>
+                    <h3 class="stat-value text-dark">
+                        @string.Format("{0:N0}", ViewBag.TotalDebt)
+                    </h3>
+                </div>
+                <div class="card-icon bg-warning bg-opacity-10 text-warning">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+            </div>
+            <div class="mt-3 small text-muted">Cần thu hồi sớm</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-stat d-flex justify-content-between">
+            <div>
+                <p>Doanh thu tháng này</p>
+                <h3 class="text-success">@string.Format("{0:N0} đ", ViewBag.TotalRevenue)</h3>
+
+                <span class="trend-up"><i class="fas fa-chart-line"></i> Năm nay: @string.Format("{0:N0}", ViewBag.YearlyRevenue)</span>
+            </div>
+            <div class="icon-box text-success bg-success-subtle"><i class="fas fa-credit-card"></i></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-8">
+        <div class="card-stat">
+            <h5 class="fw-bold mb-4">Doanh thu năm 2025 (theo tháng)</h5>
+            <canvas id="revenueChart" height="120"></canvas>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat">
+            <h5 class="fw-bold mb-4">Tỷ lệ điểm danh</h5>
+            <canvas id="attendanceChart" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card-stat mt-4">
+    <h5 class="fw-bold mb-3"><i class="fas fa-crown text-warning me-2"></i>Lớp học đông nhất</h5>
+
+    <div class="table-responsive">
+        <table class="table table-borderless table-hover align-middle">
+            <thead class="bg-light small text-muted">
+                <tr>
+                    <th>Lớp học</th>
+                    <th>GV</th>
+                    <th class="text-center">Sĩ số</th>
+                    <th>Độ hot</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var topList = ViewBag.TopClasses as List<DMT_EDUCATION.Controllers.TopClassInfo>;
+                }
+
+                @if (topList != null && topList.Any())
+                {
+                    foreach (var cls in topList)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">@cls.NAME</div>
+                                <small class="text-muted">@cls.CODE</small>
+                            </td>
+                            <td class="small">@cls.TeacherName</td>
+                            <td class="text-center fw-bold">
+                                @cls.CURRENT_STUDENTS <span class="text-muted fw-normal">/@cls.CAPACITY</span>
+                            </td>
+                            <td>
+                                @{
+                                    int percent = (int)(cls.FillRate ?? 0);
+                                    string color = percent >= 80 ? "danger" : (percent >= 50 ? "success" : "warning");
+                                }
+                                <div class="progress" style="height: 6px; width: 60px;">
+                                    <div class="progress-bar bg-@color" style="width: @percent%"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card-stat">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold">Hoạt động gần đây</h5>
+        <a href="#" class="text-danger text-decoration-none small fw-bold">Xem tất cả</a>
+    </div>
+
+    @foreach (var item in Model)
+    {
+        <div class="activity-item">
+            <div class="activity-icon"><i class="fas fa-user-check"></i></div>
+            <div>
+                <div class="fw-bold" style="font-size: 0.9rem;">
+                    Học sinh @(item.STUDENTS.USERS.FULL_NAME) đăng ký lớp @item.CLASSES.NAME
+                </div>
+                <div class="text-muted small">
+                    @(item.ENROLLMENT_DATE.HasValue ? item.ENROLLMENT_DATE.Value.ToString("dd/MM/yyyy HH:mm") : "Vừa xong")
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    // 1. Biểu đồ cột Doanh thu
+    const ctxRevenue = document.getElementById('revenueChart');
+    new Chart(ctxRevenue, {
+        type: 'bar',
+        data: {
+            labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'],
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: @Html.Raw(ViewBag.RevenueChartData), // Dữ liệu từ Controller
+                backgroundColor: '#3b82f6',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // 2. Biểu đồ tròn Điểm danh (Demo)
+    const ctxAttendance = document.getElementById('attendanceChart');
+    new Chart(ctxAttendance, {
+        type: 'doughnut',
+        data: {
+            labels: ['Có mặt', 'Vắng', 'Đi muộn'],
+            datasets: [{
+                data: [300, 50, 20],
+                backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            cutout: '70%',
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+</script>

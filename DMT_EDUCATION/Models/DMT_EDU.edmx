@@ -1,0 +1,2870 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DMT_EDUCATION_SYSTEMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ACTIVITY_LOGS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" />
+          <Property Name="ACTION" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ENTITY_TYPE" Type="varchar" MaxLength="50" />
+          <Property Name="ENTITY_ID" Type="int" />
+          <Property Name="DETAILS" Type="nvarchar(max)" />
+          <Property Name="IP_ADDRESS" Type="varchar" MaxLength="45" />
+          <Property Name="USER_AGENT" Type="nvarchar" MaxLength="500" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="ASSIGNMENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CLASS_ID" Type="int" Nullable="false" />
+          <Property Name="TITLE" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar(max)" />
+          <Property Name="DUE_DATE" Type="date" />
+          <Property Name="MAX_SCORE" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="ASSIGNMENT_TYPE" Type="varchar" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="int" Nullable="false" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="ATTENDANCE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SESSION_ID" Type="int" Nullable="false" />
+          <Property Name="ENROLLMENT_ID" Type="int" Nullable="false" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="CHECK_IN_TIME" Type="datetime2" Precision="7" />
+          <Property Name="NOTES" Type="nvarchar(max)" />
+          <Property Name="MARKED_BY" Type="int" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="BACKUP_HISTORY">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BACKUP_NAME" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="BACKUP_PATH" Type="varchar" MaxLength="500" />
+          <Property Name="BACKUP_SIZE" Type="bigint" />
+          <Property Name="BACKUP_TYPE" Type="varchar" MaxLength="20" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="STARTED_AT" Type="datetime2" Precision="7" />
+          <Property Name="COMPLETED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="CLASS_SESSIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CLASS_ID" Type="int" Nullable="false" />
+          <Property Name="SESSION_NUMBER" Type="int" Nullable="false" />
+          <Property Name="TITLE" Type="nvarchar" MaxLength="255" />
+          <Property Name="SESSION_DATE" Type="date" Nullable="false" />
+          <Property Name="START_TIME" Type="time" Precision="7" Nullable="false" />
+          <Property Name="END_TIME" Type="time" Precision="7" Nullable="false" />
+          <Property Name="CONTENT" Type="nvarchar(max)" />
+          <Property Name="HOMEWORK" Type="nvarchar(max)" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="CLASSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="COURSE_ID" Type="int" Nullable="false" />
+          <Property Name="CODE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="TEACHER_ID" Type="int" Nullable="false" />
+          <Property Name="CAPACITY" Type="int" />
+          <Property Name="CURRENT_STUDENTS" Type="int" />
+          <Property Name="START_DATE" Type="date" />
+          <Property Name="END_DATE" Type="date" />
+          <Property Name="SCHEDULE_DAYS" Type="varchar" MaxLength="50" />
+          <Property Name="SCHEDULE_TIME" Type="varchar" MaxLength="20" />
+          <Property Name="CLASSROOM" Type="nvarchar" MaxLength="100" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="COURSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SUBJECT_ID" Type="int" Nullable="false" />
+          <Property Name="CODE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar(max)" />
+          <Property Name="DURATION_WEEKS" Type="int" />
+          <Property Name="TOTAL_SESSIONS" Type="int" />
+          <Property Name="PRICE" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="LEVEL" Type="varchar" MaxLength="20" />
+          <Property Name="IS_ACTIVE" Type="bit" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="ENROLLMENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CLASS_ID" Type="int" Nullable="false" />
+          <Property Name="STUDENT_ID" Type="int" Nullable="false" />
+          <Property Name="ENROLLMENT_DATE" Type="date" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="PAYMENT_STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="TOTAL_FEE" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="PAID_AMOUNT" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="DISCOUNT_PERCENT" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="NOTES" Type="nvarchar(max)" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="EXPENSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EXPENSE_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="EXPENSE_DATE" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CATEGORY" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar" MaxLength="500" />
+          <Property Name="PAYMENT_METHOD" Type="varchar" MaxLength="50" />
+          <Property Name="APPROVED_BY" Type="varchar" MaxLength="100" />
+          <Property Name="RECEIPT_NUMBER" Type="varchar" MaxLength="50" />
+          <Property Name="NOTES" Type="nvarchar(max)" />
+          <Property Name="CREATED_BY" Type="varchar" MaxLength="100" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+          <Property Name="UPDATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="GRADES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ENROLLMENT_ID" Type="int" Nullable="false" />
+          <Property Name="GRADE_TYPE" Type="varchar" MaxLength="30" />
+          <Property Name="SCORE" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="MAX_SCORE" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="WEIGHT" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="NOTES" Type="nvarchar(max)" />
+          <Property Name="GRADED_BY" Type="int" Nullable="false" />
+          <Property Name="GRADED_AT" Type="datetime2" Precision="7" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="MATERIALS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CLASS_ID" Type="int" Nullable="false" />
+          <Property Name="TITLE" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar(max)" />
+          <Property Name="FILE_URL" Type="varchar" MaxLength="500" />
+          <Property Name="FILE_TYPE" Type="varchar" MaxLength="50" />
+          <Property Name="FILE_SIZE" Type="bigint" />
+          <Property Name="UPLOADED_BY" Type="int" Nullable="false" />
+          <Property Name="IS_PUBLIC" Type="bit" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="NEWS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TITLE" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="EXCERPT" Type="nvarchar" MaxLength="500" />
+          <Property Name="CONTENT" Type="nvarchar(max)" />
+          <Property Name="IMAGE_URL" Type="varchar" MaxLength="500" />
+          <Property Name="TYPE" Type="varchar" MaxLength="50" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="IS_FEATURED" Type="bit" />
+          <Property Name="AUTHOR_ID" Type="int" Nullable="false" />
+          <Property Name="PUBLISHED_AT" Type="datetime2" Precision="7" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+          <Property Name="UPDATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="NOTIFICATIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" Nullable="false" />
+          <Property Name="TITLE" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="MESSAGE" Type="nvarchar(max)" />
+          <Property Name="TYPE" Type="varchar" MaxLength="30" />
+          <Property Name="IS_READ" Type="bit" />
+          <Property Name="ACTION_LINK" Type="varchar" MaxLength="500" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="PAYMENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PAYMENT_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="ENROLLMENT_ID" Type="int" Nullable="false" />
+          <Property Name="AMOUNT" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="PAYMENT_DATE" Type="date" />
+          <Property Name="PAYMENT_METHOD" Type="varchar" MaxLength="50" />
+          <Property Name="TRANSACTION_ID" Type="varchar" MaxLength="255" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="RECEIPT_NUMBER" Type="varchar" MaxLength="50" />
+          <Property Name="DESCRIPTION" Type="nvarchar" MaxLength="500" />
+          <Property Name="PAYMENT_DETAILS" Type="nvarchar" MaxLength="500" />
+          <Property Name="NOTES" Type="nvarchar(max)" />
+          <Property Name="PROCESSED_BY" Type="int" />
+          <Property Name="CREATED_BY" Type="varchar" MaxLength="100" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+          <Property Name="UPDATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="ROLES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CODE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NAME" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar(max)" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="STAFF">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" Nullable="false" />
+          <Property Name="STAFF_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="DEPARTMENT" Type="nvarchar" MaxLength="120" />
+          <Property Name="POSITION" Type="nvarchar" MaxLength="120" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="STUDENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" Nullable="false" />
+          <Property Name="STUDENT_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="SCHOOL_LEVEL" Type="varchar" MaxLength="50" />
+          <Property Name="PARENT_NAME" Type="nvarchar" MaxLength="255" />
+          <Property Name="PARENT_PHONE" Type="varchar" MaxLength="20" />
+          <Property Name="PARENT_EMAIL" Type="varchar" MaxLength="255" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="SUBJECTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NAME" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="CODE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar(max)" />
+          <Property Name="IS_ACTIVE" Type="bit" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="SUBMISSIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ASSIGNMENT_ID" Type="int" Nullable="false" />
+          <Property Name="STUDENT_ID" Type="int" Nullable="false" />
+          <Property Name="SUBMISSION_DATE" Type="datetime2" Precision="7" />
+          <Property Name="CONTENT" Type="nvarchar(max)" />
+          <Property Name="ATTACHMENT_URL" Type="varchar" MaxLength="500" />
+          <Property Name="SCORE" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="FEEDBACK" Type="nvarchar(max)" />
+          <Property Name="GRADED_BY" Type="int" />
+          <Property Name="GRADED_AT" Type="datetime2" Precision="7" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="SURVEY_QUESTIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SURVEY_ID" Type="int" Nullable="false" />
+          <Property Name="QUESTION_TEXT" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="QUESTION_TYPE" Type="varchar" MaxLength="30" />
+          <Property Name="OPTIONS" Type="nvarchar(max)" />
+          <Property Name="IS_REQUIRED" Type="bit" />
+          <Property Name="QUESTION_ORDER" Type="int" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="SURVEY_RESPONSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SURVEY_ID" Type="int" Nullable="false" />
+          <Property Name="QUESTION_ID" Type="int" Nullable="false" />
+          <Property Name="RESPONDENT_ID" Type="int" Nullable="false" />
+          <Property Name="ANSWER_TEXT" Type="nvarchar(max)" />
+          <Property Name="ANSWER_RATING" Type="int" />
+          <Property Name="SUBMITTED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="SURVEYS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TITLE" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="nvarchar(max)" />
+          <Property Name="TARGET_TYPE" Type="varchar" MaxLength="30" />
+          <Property Name="CLASS_ID" Type="int" />
+          <Property Name="COURSE_ID" Type="int" />
+          <Property Name="START_DATE" Type="date" />
+          <Property Name="END_DATE" Type="date" />
+          <Property Name="IS_ACTIVE" Type="bit" />
+          <Property Name="CREATED_BY" Type="int" Nullable="false" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="SYSTEM_SETTINGS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SETTING_KEY" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="SETTING_VALUE" Type="nvarchar(max)" />
+          <Property Name="DESCRIPTION" Type="nvarchar" MaxLength="500" />
+          <Property Name="UPDATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="TEACHERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" Nullable="false" />
+          <Property Name="TEACHER_CODE" Type="varchar" MaxLength="50" />
+          <Property Name="MAIN_SUBJECT_ID" Type="int" />
+          <Property Name="YEARS_EXPERIENCE" Type="int" />
+          <Property Name="DEGREE" Type="nvarchar" MaxLength="255" />
+          <Property Name="SPECIALIZATION" Type="nvarchar" MaxLength="255" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="USERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ROLE_ID" Type="int" Nullable="false" />
+          <Property Name="EMAIL" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="PASSWORD_HASH" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="FULL_NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="PHONE" Type="varchar" MaxLength="20" />
+          <Property Name="ADDRESS" Type="nvarchar(max)" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="AVATAR_URL" Type="varchar" MaxLength="500" />
+          <Property Name="STATUS" Type="bit" />
+          <Property Name="LAST_LOGIN_AT" Type="datetime2" Precision="7" />
+          <Property Name="CREATED_AT" Type="datetime2" Precision="7" />
+          <Property Name="UPDATED_AT" Type="datetime2" Precision="7" />
+        </EntityType>
+        <Association Name="FK_ACTIVITY_LOGS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="ACTIVITY_LOGS" Type="Self.ACTIVITY_LOGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ACTIVITY_LOGS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ASSIGNMENTS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1" />
+          <End Role="ASSIGNMENTS" Type="Self.ASSIGNMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ASSIGNMENTS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ASSIGNMENTS_CREATED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="ASSIGNMENTS" Type="Self.ASSIGNMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ASSIGNMENTS">
+              <PropertyRef Name="CREATED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ATTENDANCE_ENROLLMENTS">
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="1" />
+          <End Role="ATTENDANCE" Type="Self.ATTENDANCE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLLMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ATTENDANCE">
+              <PropertyRef Name="ENROLLMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ATTENDANCE_MARKED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="ATTENDANCE" Type="Self.ATTENDANCE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ATTENDANCE">
+              <PropertyRef Name="MARKED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ATTENDANCE_SESSIONS">
+          <End Role="CLASS_SESSIONS" Type="Self.CLASS_SESSIONS" Multiplicity="1" />
+          <End Role="ATTENDANCE" Type="Self.ATTENDANCE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASS_SESSIONS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ATTENDANCE">
+              <PropertyRef Name="SESSION_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CLASS_SESSIONS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CLASS_SESSIONS" Type="Self.CLASS_SESSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CLASS_SESSIONS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CLASSES_COURSES">
+          <End Role="COURSES" Type="Self.COURSES" Multiplicity="1" />
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COURSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CLASSES">
+              <PropertyRef Name="COURSE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CLASSES_TEACHERS">
+          <End Role="TEACHERS" Type="Self.TEACHERS" Multiplicity="1" />
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEACHERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CLASSES">
+              <PropertyRef Name="TEACHER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_COURSES_SUBJECTS">
+          <End Role="SUBJECTS" Type="Self.SUBJECTS" Multiplicity="1" />
+          <End Role="COURSES" Type="Self.COURSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SUBJECTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="COURSES">
+              <PropertyRef Name="SUBJECT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ENROLLMENTS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1" />
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ENROLLMENTS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ENROLLMENTS_STUDENTS">
+          <End Role="STUDENTS" Type="Self.STUDENTS" Multiplicity="1" />
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ENROLLMENTS">
+              <PropertyRef Name="STUDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRADES_ENROLLMENTS">
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="1" />
+          <End Role="GRADES" Type="Self.GRADES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLLMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GRADES">
+              <PropertyRef Name="ENROLLMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRADES_GRADED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="GRADES" Type="Self.GRADES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GRADES">
+              <PropertyRef Name="GRADED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MATERIALS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1" />
+          <End Role="MATERIALS" Type="Self.MATERIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MATERIALS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MATERIALS_UPLOADED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="MATERIALS" Type="Self.MATERIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MATERIALS">
+              <PropertyRef Name="UPLOADED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NEWS_AUTHOR">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="NEWS" Type="Self.NEWS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="NEWS">
+              <PropertyRef Name="AUTHOR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NOTIFICATIONS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NOTIFICATIONS" Type="Self.NOTIFICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="NOTIFICATIONS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PAYMENTS_ENROLLMENTS">
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="1" />
+          <End Role="PAYMENTS" Type="Self.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLLMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="ENROLLMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PAYMENTS_PROCESSED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="Self.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="PROCESSED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_STAFF_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="STAFF" Type="Self.STAFF" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="STAFF">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_STUDENTS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="STUDENTS" Type="Self.STUDENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="STUDENTS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBMISSIONS_ASSIGNMENTS">
+          <End Role="ASSIGNMENTS" Type="Self.ASSIGNMENTS" Multiplicity="1" />
+          <End Role="SUBMISSIONS" Type="Self.SUBMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ASSIGNMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SUBMISSIONS">
+              <PropertyRef Name="ASSIGNMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBMISSIONS_GRADED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="SUBMISSIONS" Type="Self.SUBMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SUBMISSIONS">
+              <PropertyRef Name="GRADED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBMISSIONS_STUDENTS">
+          <End Role="STUDENTS" Type="Self.STUDENTS" Multiplicity="1" />
+          <End Role="SUBMISSIONS" Type="Self.SUBMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SUBMISSIONS">
+              <PropertyRef Name="STUDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_QUESTIONS_SURVEYS">
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="SURVEY_QUESTIONS" Type="Self.SURVEY_QUESTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SURVEYS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_QUESTIONS">
+              <PropertyRef Name="SURVEY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_RESPONSES_QUESTIONS">
+          <End Role="SURVEY_QUESTIONS" Type="Self.SURVEY_QUESTIONS" Multiplicity="1" />
+          <End Role="SURVEY_RESPONSES" Type="Self.SURVEY_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SURVEY_QUESTIONS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_RESPONSES">
+              <PropertyRef Name="QUESTION_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_RESPONSES_SURVEYS">
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="1" />
+          <End Role="SURVEY_RESPONSES" Type="Self.SURVEY_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SURVEYS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_RESPONSES">
+              <PropertyRef Name="SURVEY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_RESPONSES_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="SURVEY_RESPONSES" Type="Self.SURVEY_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_RESPONSES">
+              <PropertyRef Name="RESPONDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEYS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="0..1" />
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEYS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEYS_COURSES">
+          <End Role="COURSES" Type="Self.COURSES" Multiplicity="0..1" />
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COURSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEYS">
+              <PropertyRef Name="COURSE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEYS_CREATED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEYS">
+              <PropertyRef Name="CREATED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TEACHERS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TEACHERS" Type="Self.TEACHERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TEACHERS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_USERS_ROLES">
+          <End Role="ROLES" Type="Self.ROLES" Multiplicity="1" />
+          <End Role="USERS" Type="Self.USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ROLES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="USERS">
+              <PropertyRef Name="ROLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="fn_CalculateOverallGrade" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal">
+          <Parameter Name="enrollment_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_CanSubmitAssignment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="bit">
+          <Parameter Name="assignment_id" Type="int" Mode="In" />
+          <Parameter Name="student_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetAttendanceRate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal">
+          <Parameter Name="StudentId" Type="int" Mode="In" />
+          <Parameter Name="ClassId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetAverageGrade" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal">
+          <Parameter Name="student_id" Type="int" Mode="In" />
+          <Parameter Name="class_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetClassAttendanceRate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal">
+          <Parameter Name="ClassId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetClassProgress" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int">
+          <Parameter Name="ClassId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetRevenue" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal">
+          <Parameter Name="year" Type="int" Mode="In" />
+          <Parameter Name="month" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetStudentDebt" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal">
+          <Parameter Name="StudentId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetStudentGPA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal">
+          <Parameter Name="StudentId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="fn_GetTopPopularClasses" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TopN" Type="int" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="CODE" Type="varchar" MaxLength="50" Nullable="false" />
+                <Property Name="NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+                <Property Name="TeacherName" Type="nvarchar" MaxLength="255" Nullable="false" />
+                <Property Name="CURRENT_STUDENTS" Type="int" />
+                <Property Name="CAPACITY" Type="int" />
+                <Property Name="FillRate" Type="decimal" Precision="20" Scale="13" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="fn_GetTotalSystemDebt" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="decimal" />
+        <Function Name="sp_BackupDatabase" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="backup_path" Type="nvarchar" Mode="In" />
+          <Parameter Name="backup_type" Type="varchar" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_BackupDatabaseAndRestore" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="backup_path" Type="nvarchar" Mode="In" />
+          <Parameter Name="backup_type" Type="varchar" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_BackupDatabaseAndRestore1" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="backup_path" Type="nvarchar" Mode="In" />
+          <Parameter Name="backup_type" Type="varchar" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_BackupDatabaseAndRestoreNew" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="backup_path" Type="nvarchar" Mode="In" />
+          <Parameter Name="backup_type" Type="varchar" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_BulkMarkAttendance" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="session_id" Type="int" Mode="In" />
+          <Parameter Name="attendance_data" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="marked_by" Type="int" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_CreateClass" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CourseId" Type="int" Mode="In" />
+          <Parameter Name="Name" Type="nvarchar" Mode="In" />
+          <Parameter Name="TeacherId" Type="int" Mode="In" />
+          <Parameter Name="Capacity" Type="int" Mode="In" />
+          <Parameter Name="StartDate" Type="date" Mode="In" />
+          <Parameter Name="EndDate" Type="date" Mode="In" />
+          <Parameter Name="ScheduleDays" Type="varchar" Mode="In" />
+          <Parameter Name="ScheduleTime" Type="varchar" Mode="In" />
+          <Parameter Name="Classroom" Type="nvarchar" Mode="In" />
+          <Parameter Name="Message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_CreateUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="role_id" Type="int" Mode="In" />
+          <Parameter Name="email" Type="varchar" Mode="In" />
+          <Parameter Name="password_hash" Type="varchar" Mode="In" />
+          <Parameter Name="full_name" Type="nvarchar" Mode="In" />
+          <Parameter Name="phone" Type="varchar" Mode="In" />
+          <Parameter Name="address" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="birth_date" Type="date" Mode="In" />
+          <Parameter Name="user_id" Type="int" Mode="InOut" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_DeleteClass" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ClassId" Type="int" Mode="In" />
+          <Parameter Name="Message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_DropEnrollment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="enrollment_id" Type="int" Mode="In" />
+          <Parameter Name="reason" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_EnrollStudent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="class_id" Type="int" Mode="In" />
+          <Parameter Name="student_id" Type="int" Mode="In" />
+          <Parameter Name="total_fee" Type="decimal" Mode="In" />
+          <Parameter Name="discount_percent" Type="decimal" Mode="In" />
+          <Parameter Name="notes" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="enrollment_id" Type="int" Mode="InOut" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_GetClassReport" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="class_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetStudentReport" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="student_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetSystemOverview" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_GetTeachers_Filter" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Page" Type="int" Mode="In" />
+          <Parameter Name="Limit" Type="int" Mode="In" />
+          <Parameter Name="Search" Type="nvarchar" Mode="In" />
+          <Parameter Name="IsActive" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="sp_ProcessPayment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="enrollment_id" Type="int" Mode="In" />
+          <Parameter Name="amount" Type="decimal" Mode="In" />
+          <Parameter Name="payment_method" Type="varchar" Mode="In" />
+          <Parameter Name="transaction_id" Type="varchar" Mode="In" />
+          <Parameter Name="notes" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="processed_by" Type="int" Mode="In" />
+          <Parameter Name="payment_id" Type="int" Mode="InOut" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_RefundPayment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="payment_id" Type="int" Mode="In" />
+          <Parameter Name="refund_amount" Type="decimal" Mode="In" />
+          <Parameter Name="refund_reason" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="processed_by" Type="int" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_RegisterStudent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="email" Type="varchar" Mode="In" />
+          <Parameter Name="password_hash" Type="varchar" Mode="In" />
+          <Parameter Name="full_name" Type="nvarchar" Mode="In" />
+          <Parameter Name="phone" Type="varchar" Mode="In" />
+          <Parameter Name="address" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="birth_date" Type="date" Mode="In" />
+          <Parameter Name="school_level" Type="varchar" Mode="In" />
+          <Parameter Name="parent_name" Type="nvarchar" Mode="In" />
+          <Parameter Name="parent_phone" Type="varchar" Mode="In" />
+          <Parameter Name="parent_email" Type="varchar" Mode="In" />
+          <Parameter Name="student_id" Type="int" Mode="InOut" />
+          <Parameter Name="student_code" Type="varchar" Mode="InOut" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_RegisterTeacher" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="email" Type="varchar" Mode="In" />
+          <Parameter Name="password_hash" Type="varchar" Mode="In" />
+          <Parameter Name="full_name" Type="nvarchar" Mode="In" />
+          <Parameter Name="phone" Type="varchar" Mode="In" />
+          <Parameter Name="address" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="birth_date" Type="date" Mode="In" />
+          <Parameter Name="main_subject_id" Type="int" Mode="In" />
+          <Parameter Name="years_experience" Type="int" Mode="In" />
+          <Parameter Name="degree" Type="nvarchar" Mode="In" />
+          <Parameter Name="specialization" Type="nvarchar" Mode="In" />
+          <Parameter Name="teacher_id" Type="int" Mode="InOut" />
+          <Parameter Name="teacher_code" Type="varchar" Mode="InOut" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_RestoreDatabase" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="backup_file" Type="nvarchar" Mode="In" />
+          <Parameter Name="restore_type" Type="varchar" Mode="In" />
+          <Parameter Name="error_message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_UpdateClass" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ClassId" Type="int" Mode="In" />
+          <Parameter Name="Name" Type="nvarchar" Mode="In" />
+          <Parameter Name="TeacherId" Type="int" Mode="In" />
+          <Parameter Name="Capacity" Type="int" Mode="In" />
+          <Parameter Name="Classroom" Type="nvarchar" Mode="In" />
+          <Parameter Name="Status" Type="varchar" Mode="In" />
+          <Parameter Name="Message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <EntityContainer Name="DMT_EDUCATION_SYSTEMModelStoreContainer">
+          <EntitySet Name="ACTIVITY_LOGS" EntityType="Self.ACTIVITY_LOGS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ASSIGNMENTS" EntityType="Self.ASSIGNMENTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ATTENDANCE" EntityType="Self.ATTENDANCE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BACKUP_HISTORY" EntityType="Self.BACKUP_HISTORY" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CLASS_SESSIONS" EntityType="Self.CLASS_SESSIONS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CLASSES" EntityType="Self.CLASSES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="COURSES" EntityType="Self.COURSES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ENROLLMENTS" EntityType="Self.ENROLLMENTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EXPENSES" EntityType="Self.EXPENSES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GRADES" EntityType="Self.GRADES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MATERIALS" EntityType="Self.MATERIALS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NEWS" EntityType="Self.NEWS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NOTIFICATIONS" EntityType="Self.NOTIFICATIONS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PAYMENTS" EntityType="Self.PAYMENTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ROLES" EntityType="Self.ROLES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="STAFF" EntityType="Self.STAFF" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="STUDENTS" EntityType="Self.STUDENTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SUBJECTS" EntityType="Self.SUBJECTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SUBMISSIONS" EntityType="Self.SUBMISSIONS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SURVEY_QUESTIONS" EntityType="Self.SURVEY_QUESTIONS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SURVEY_RESPONSES" EntityType="Self.SURVEY_RESPONSES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SURVEYS" EntityType="Self.SURVEYS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SYSTEM_SETTINGS" EntityType="Self.SYSTEM_SETTINGS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEACHERS" EntityType="Self.TEACHERS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="USERS" EntityType="Self.USERS" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ACTIVITY_LOGS_USERS" Association="Self.FK_ACTIVITY_LOGS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ACTIVITY_LOGS" EntitySet="ACTIVITY_LOGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ASSIGNMENTS_CLASSES" Association="Self.FK_ASSIGNMENTS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="ASSIGNMENTS" EntitySet="ASSIGNMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ASSIGNMENTS_CREATED_BY" Association="Self.FK_ASSIGNMENTS_CREATED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ASSIGNMENTS" EntitySet="ASSIGNMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ATTENDANCE_ENROLLMENTS" Association="Self.FK_ATTENDANCE_ENROLLMENTS">
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+            <End Role="ATTENDANCE" EntitySet="ATTENDANCE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ATTENDANCE_MARKED_BY" Association="Self.FK_ATTENDANCE_MARKED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ATTENDANCE" EntitySet="ATTENDANCE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ATTENDANCE_SESSIONS" Association="Self.FK_ATTENDANCE_SESSIONS">
+            <End Role="CLASS_SESSIONS" EntitySet="CLASS_SESSIONS" />
+            <End Role="ATTENDANCE" EntitySet="ATTENDANCE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CLASS_SESSIONS_CLASSES" Association="Self.FK_CLASS_SESSIONS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="CLASS_SESSIONS" EntitySet="CLASS_SESSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CLASSES_COURSES" Association="Self.FK_CLASSES_COURSES">
+            <End Role="COURSES" EntitySet="COURSES" />
+            <End Role="CLASSES" EntitySet="CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CLASSES_TEACHERS" Association="Self.FK_CLASSES_TEACHERS">
+            <End Role="TEACHERS" EntitySet="TEACHERS" />
+            <End Role="CLASSES" EntitySet="CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_COURSES_SUBJECTS" Association="Self.FK_COURSES_SUBJECTS">
+            <End Role="SUBJECTS" EntitySet="SUBJECTS" />
+            <End Role="COURSES" EntitySet="COURSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ENROLLMENTS_CLASSES" Association="Self.FK_ENROLLMENTS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ENROLLMENTS_STUDENTS" Association="Self.FK_ENROLLMENTS_STUDENTS">
+            <End Role="STUDENTS" EntitySet="STUDENTS" />
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRADES_ENROLLMENTS" Association="Self.FK_GRADES_ENROLLMENTS">
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+            <End Role="GRADES" EntitySet="GRADES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRADES_GRADED_BY" Association="Self.FK_GRADES_GRADED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="GRADES" EntitySet="GRADES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MATERIALS_CLASSES" Association="Self.FK_MATERIALS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="MATERIALS" EntitySet="MATERIALS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MATERIALS_UPLOADED_BY" Association="Self.FK_MATERIALS_UPLOADED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="MATERIALS" EntitySet="MATERIALS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NEWS_AUTHOR" Association="Self.FK_NEWS_AUTHOR">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="NEWS" EntitySet="NEWS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NOTIFICATIONS_USERS" Association="Self.FK_NOTIFICATIONS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="NOTIFICATIONS" EntitySet="NOTIFICATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PAYMENTS_ENROLLMENTS" Association="Self.FK_PAYMENTS_ENROLLMENTS">
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PAYMENTS_PROCESSED_BY" Association="Self.FK_PAYMENTS_PROCESSED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_STAFF_USERS" Association="Self.FK_STAFF_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="STAFF" EntitySet="STAFF" />
+          </AssociationSet>
+          <AssociationSet Name="FK_STUDENTS_USERS" Association="Self.FK_STUDENTS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="STUDENTS" EntitySet="STUDENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBMISSIONS_ASSIGNMENTS" Association="Self.FK_SUBMISSIONS_ASSIGNMENTS">
+            <End Role="ASSIGNMENTS" EntitySet="ASSIGNMENTS" />
+            <End Role="SUBMISSIONS" EntitySet="SUBMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBMISSIONS_GRADED_BY" Association="Self.FK_SUBMISSIONS_GRADED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="SUBMISSIONS" EntitySet="SUBMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBMISSIONS_STUDENTS" Association="Self.FK_SUBMISSIONS_STUDENTS">
+            <End Role="STUDENTS" EntitySet="STUDENTS" />
+            <End Role="SUBMISSIONS" EntitySet="SUBMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_QUESTIONS_SURVEYS" Association="Self.FK_SURVEY_QUESTIONS_SURVEYS">
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+            <End Role="SURVEY_QUESTIONS" EntitySet="SURVEY_QUESTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_RESPONSES_QUESTIONS" Association="Self.FK_SURVEY_RESPONSES_QUESTIONS">
+            <End Role="SURVEY_QUESTIONS" EntitySet="SURVEY_QUESTIONS" />
+            <End Role="SURVEY_RESPONSES" EntitySet="SURVEY_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_RESPONSES_SURVEYS" Association="Self.FK_SURVEY_RESPONSES_SURVEYS">
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+            <End Role="SURVEY_RESPONSES" EntitySet="SURVEY_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_RESPONSES_USERS" Association="Self.FK_SURVEY_RESPONSES_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="SURVEY_RESPONSES" EntitySet="SURVEY_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEYS_CLASSES" Association="Self.FK_SURVEYS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEYS_COURSES" Association="Self.FK_SURVEYS_COURSES">
+            <End Role="COURSES" EntitySet="COURSES" />
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEYS_CREATED_BY" Association="Self.FK_SURVEYS_CREATED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TEACHERS_USERS" Association="Self.FK_TEACHERS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="TEACHERS" EntitySet="TEACHERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_USERS_ROLES" Association="Self.FK_USERS_ROLES">
+            <End Role="ROLES" EntitySet="ROLES" />
+            <End Role="USERS" EntitySet="USERS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DMT_EDUCATION_SYSTEMModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ACTIVITY_LOGS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" />
+          <Property Name="ACTION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ENTITY_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ENTITY_ID" Type="Int32" />
+          <Property Name="DETAILS" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IP_ADDRESS" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="USER_AGENT" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_ACTIVITY_LOGS_USERS" FromRole="ACTIVITY_LOGS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="ASSIGNMENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLASS_ID" Type="Int32" Nullable="false" />
+          <Property Name="TITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DUE_DATE" Type="DateTime" Precision="0" />
+          <Property Name="MAX_SCORE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="ASSIGNMENT_TYPE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_BY" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="CLASSES" Relationship="Self.FK_ASSIGNMENTS_CLASSES" FromRole="ASSIGNMENTS" ToRole="CLASSES" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_ASSIGNMENTS_CREATED_BY" FromRole="ASSIGNMENTS" ToRole="USERS" />
+          <NavigationProperty Name="SUBMISSIONS" Relationship="Self.FK_SUBMISSIONS_ASSIGNMENTS" FromRole="ASSIGNMENTS" ToRole="SUBMISSIONS" />
+        </EntityType>
+        <EntityType Name="ATTENDANCE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SESSION_ID" Type="Int32" Nullable="false" />
+          <Property Name="ENROLLMENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CHECK_IN_TIME" Type="DateTime" Precision="7" />
+          <Property Name="NOTES" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MARKED_BY" Type="Int32" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ENROLLMENTS" Relationship="Self.FK_ATTENDANCE_ENROLLMENTS" FromRole="ATTENDANCE" ToRole="ENROLLMENTS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_ATTENDANCE_MARKED_BY" FromRole="ATTENDANCE" ToRole="USERS" />
+          <NavigationProperty Name="CLASS_SESSIONS" Relationship="Self.FK_ATTENDANCE_SESSIONS" FromRole="ATTENDANCE" ToRole="CLASS_SESSIONS" />
+        </EntityType>
+        <EntityType Name="BACKUP_HISTORY">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BACKUP_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BACKUP_PATH" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="BACKUP_SIZE" Type="Int64" />
+          <Property Name="BACKUP_TYPE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="STARTED_AT" Type="DateTime" Precision="7" />
+          <Property Name="COMPLETED_AT" Type="DateTime" Precision="7" />
+        </EntityType>
+        <EntityType Name="CLASS_SESSIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLASS_ID" Type="Int32" Nullable="false" />
+          <Property Name="SESSION_NUMBER" Type="Int32" Nullable="false" />
+          <Property Name="TITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SESSION_DATE" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="START_TIME" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="END_TIME" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="CONTENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HOMEWORK" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ATTENDANCE" Relationship="Self.FK_ATTENDANCE_SESSIONS" FromRole="CLASS_SESSIONS" ToRole="ATTENDANCE" />
+          <NavigationProperty Name="CLASSES" Relationship="Self.FK_CLASS_SESSIONS_CLASSES" FromRole="CLASS_SESSIONS" ToRole="CLASSES" />
+        </EntityType>
+        <EntityType Name="CLASSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COURSE_ID" Type="Int32" Nullable="false" />
+          <Property Name="CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TEACHER_ID" Type="Int32" Nullable="false" />
+          <Property Name="CAPACITY" Type="Int32" />
+          <Property Name="CURRENT_STUDENTS" Type="Int32" />
+          <Property Name="START_DATE" Type="DateTime" Precision="0" />
+          <Property Name="END_DATE" Type="DateTime" Precision="0" />
+          <Property Name="SCHEDULE_DAYS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SCHEDULE_TIME" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CLASSROOM" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ASSIGNMENTS" Relationship="Self.FK_ASSIGNMENTS_CLASSES" FromRole="CLASSES" ToRole="ASSIGNMENTS" />
+          <NavigationProperty Name="CLASS_SESSIONS" Relationship="Self.FK_CLASS_SESSIONS_CLASSES" FromRole="CLASSES" ToRole="CLASS_SESSIONS" />
+          <NavigationProperty Name="COURSES" Relationship="Self.FK_CLASSES_COURSES" FromRole="CLASSES" ToRole="COURSES" />
+          <NavigationProperty Name="TEACHERS" Relationship="Self.FK_CLASSES_TEACHERS" FromRole="CLASSES" ToRole="TEACHERS" />
+          <NavigationProperty Name="ENROLLMENTS" Relationship="Self.FK_ENROLLMENTS_CLASSES" FromRole="CLASSES" ToRole="ENROLLMENTS" />
+          <NavigationProperty Name="MATERIALS" Relationship="Self.FK_MATERIALS_CLASSES" FromRole="CLASSES" ToRole="MATERIALS" />
+          <NavigationProperty Name="SURVEYS" Relationship="Self.FK_SURVEYS_CLASSES" FromRole="CLASSES" ToRole="SURVEYS" />
+        </EntityType>
+        <EntityType Name="COURSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SUBJECT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DURATION_WEEKS" Type="Int32" />
+          <Property Name="TOTAL_SESSIONS" Type="Int32" />
+          <Property Name="PRICE" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="LEVEL" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="IS_ACTIVE" Type="Boolean" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="CLASSES" Relationship="Self.FK_CLASSES_COURSES" FromRole="COURSES" ToRole="CLASSES" />
+          <NavigationProperty Name="SUBJECTS" Relationship="Self.FK_COURSES_SUBJECTS" FromRole="COURSES" ToRole="SUBJECTS" />
+          <NavigationProperty Name="SURVEYS" Relationship="Self.FK_SURVEYS_COURSES" FromRole="COURSES" ToRole="SURVEYS" />
+        </EntityType>
+        <EntityType Name="ENROLLMENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLASS_ID" Type="Int32" Nullable="false" />
+          <Property Name="STUDENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ENROLLMENT_DATE" Type="DateTime" Precision="0" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PAYMENT_STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TOTAL_FEE" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="PAID_AMOUNT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DISCOUNT_PERCENT" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="NOTES" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ATTENDANCE" Relationship="Self.FK_ATTENDANCE_ENROLLMENTS" FromRole="ENROLLMENTS" ToRole="ATTENDANCE" />
+          <NavigationProperty Name="CLASSES" Relationship="Self.FK_ENROLLMENTS_CLASSES" FromRole="ENROLLMENTS" ToRole="CLASSES" />
+          <NavigationProperty Name="STUDENTS" Relationship="Self.FK_ENROLLMENTS_STUDENTS" FromRole="ENROLLMENTS" ToRole="STUDENTS" />
+          <NavigationProperty Name="GRADES" Relationship="Self.FK_GRADES_ENROLLMENTS" FromRole="ENROLLMENTS" ToRole="GRADES" />
+          <NavigationProperty Name="PAYMENTS" Relationship="Self.FK_PAYMENTS_ENROLLMENTS" FromRole="ENROLLMENTS" ToRole="PAYMENTS" />
+        </EntityType>
+        <EntityType Name="EXPENSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EXPENSE_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EXPENSE_DATE" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CATEGORY" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AMOUNT" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="APPROVED_BY" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="RECEIPT_NUMBER" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NOTES" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_BY" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <Property Name="UPDATED_AT" Type="DateTime" Precision="7" />
+        </EntityType>
+        <EntityType Name="GRADES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ENROLLMENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRADE_TYPE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="SCORE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="MAX_SCORE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="WEIGHT" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="NOTES" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GRADED_BY" Type="Int32" Nullable="false" />
+          <Property Name="GRADED_AT" Type="DateTime" Precision="7" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ENROLLMENTS" Relationship="Self.FK_GRADES_ENROLLMENTS" FromRole="GRADES" ToRole="ENROLLMENTS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_GRADES_GRADED_BY" FromRole="GRADES" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="MATERIALS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLASS_ID" Type="Int32" Nullable="false" />
+          <Property Name="TITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FILE_URL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="FILE_TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FILE_SIZE" Type="Int64" />
+          <Property Name="UPLOADED_BY" Type="Int32" Nullable="false" />
+          <Property Name="IS_PUBLIC" Type="Boolean" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="CLASSES" Relationship="Self.FK_MATERIALS_CLASSES" FromRole="MATERIALS" ToRole="CLASSES" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_MATERIALS_UPLOADED_BY" FromRole="MATERIALS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="NEWS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EXCERPT" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CONTENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IMAGE_URL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="TYPE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="IS_FEATURED" Type="Boolean" />
+          <Property Name="AUTHOR_ID" Type="Int32" Nullable="false" />
+          <Property Name="PUBLISHED_AT" Type="DateTime" Precision="7" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <Property Name="UPDATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_NEWS_AUTHOR" FromRole="NEWS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="NOTIFICATIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="TITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MESSAGE" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TYPE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="IS_READ" Type="Boolean" />
+          <Property Name="ACTION_LINK" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_NOTIFICATIONS_USERS" FromRole="NOTIFICATIONS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="PAYMENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAYMENT_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ENROLLMENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="AMOUNT" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="PAYMENT_DATE" Type="DateTime" Precision="0" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TRANSACTION_ID" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="RECEIPT_NUMBER" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PAYMENT_DETAILS" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="NOTES" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PROCESSED_BY" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <Property Name="UPDATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ENROLLMENTS" Relationship="Self.FK_PAYMENTS_ENROLLMENTS" FromRole="PAYMENTS" ToRole="ENROLLMENTS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_PAYMENTS_PROCESSED_BY" FromRole="PAYMENTS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="ROLES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_USERS_ROLES" FromRole="ROLES" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="STAFF">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="STAFF_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DEPARTMENT" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="POSITION" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_STAFF_USERS" FromRole="STAFF" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="STUDENTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="STUDENT_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SCHOOL_LEVEL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PARENT_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="PARENT_PHONE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PARENT_EMAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ENROLLMENTS" Relationship="Self.FK_ENROLLMENTS_STUDENTS" FromRole="STUDENTS" ToRole="ENROLLMENTS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_STUDENTS_USERS" FromRole="STUDENTS" ToRole="USERS" />
+          <NavigationProperty Name="SUBMISSIONS" Relationship="Self.FK_SUBMISSIONS_STUDENTS" FromRole="STUDENTS" ToRole="SUBMISSIONS" />
+        </EntityType>
+        <EntityType Name="SUBJECTS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IS_ACTIVE" Type="Boolean" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="COURSES" Relationship="Self.FK_COURSES_SUBJECTS" FromRole="SUBJECTS" ToRole="COURSES" />
+        </EntityType>
+        <EntityType Name="SUBMISSIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ASSIGNMENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="STUDENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="SUBMISSION_DATE" Type="DateTime" Precision="7" />
+          <Property Name="CONTENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ATTACHMENT_URL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="SCORE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="FEEDBACK" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GRADED_BY" Type="Int32" />
+          <Property Name="GRADED_AT" Type="DateTime" Precision="7" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ASSIGNMENTS" Relationship="Self.FK_SUBMISSIONS_ASSIGNMENTS" FromRole="SUBMISSIONS" ToRole="ASSIGNMENTS" />
+          <NavigationProperty Name="STUDENTS" Relationship="Self.FK_SUBMISSIONS_STUDENTS" FromRole="SUBMISSIONS" ToRole="STUDENTS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_SUBMISSIONS_GRADED_BY" FromRole="SUBMISSIONS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="SURVEY_QUESTIONS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SURVEY_ID" Type="Int32" Nullable="false" />
+          <Property Name="QUESTION_TEXT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="QUESTION_TYPE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="OPTIONS" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IS_REQUIRED" Type="Boolean" />
+          <Property Name="QUESTION_ORDER" Type="Int32" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="SURVEYS" Relationship="Self.FK_SURVEY_QUESTIONS_SURVEYS" FromRole="SURVEY_QUESTIONS" ToRole="SURVEYS" />
+          <NavigationProperty Name="SURVEY_RESPONSES" Relationship="Self.FK_SURVEY_RESPONSES_QUESTIONS" FromRole="SURVEY_QUESTIONS" ToRole="SURVEY_RESPONSES" />
+        </EntityType>
+        <EntityType Name="SURVEY_RESPONSES">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SURVEY_ID" Type="Int32" Nullable="false" />
+          <Property Name="QUESTION_ID" Type="Int32" Nullable="false" />
+          <Property Name="RESPONDENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ANSWER_TEXT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ANSWER_RATING" Type="Int32" />
+          <Property Name="SUBMITTED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="SURVEY_QUESTIONS" Relationship="Self.FK_SURVEY_RESPONSES_QUESTIONS" FromRole="SURVEY_RESPONSES" ToRole="SURVEY_QUESTIONS" />
+          <NavigationProperty Name="SURVEYS" Relationship="Self.FK_SURVEY_RESPONSES_SURVEYS" FromRole="SURVEY_RESPONSES" ToRole="SURVEYS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_SURVEY_RESPONSES_USERS" FromRole="SURVEY_RESPONSES" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="SURVEYS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TARGET_TYPE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CLASS_ID" Type="Int32" />
+          <Property Name="COURSE_ID" Type="Int32" />
+          <Property Name="START_DATE" Type="DateTime" Precision="0" />
+          <Property Name="END_DATE" Type="DateTime" Precision="0" />
+          <Property Name="IS_ACTIVE" Type="Boolean" />
+          <Property Name="CREATED_BY" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="CLASSES" Relationship="Self.FK_SURVEYS_CLASSES" FromRole="SURVEYS" ToRole="CLASSES" />
+          <NavigationProperty Name="COURSES" Relationship="Self.FK_SURVEYS_COURSES" FromRole="SURVEYS" ToRole="COURSES" />
+          <NavigationProperty Name="SURVEY_QUESTIONS" Relationship="Self.FK_SURVEY_QUESTIONS_SURVEYS" FromRole="SURVEYS" ToRole="SURVEY_QUESTIONS" />
+          <NavigationProperty Name="SURVEY_RESPONSES" Relationship="Self.FK_SURVEY_RESPONSES_SURVEYS" FromRole="SURVEYS" ToRole="SURVEY_RESPONSES" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_SURVEYS_CREATED_BY" FromRole="SURVEYS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="SYSTEM_SETTINGS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SETTING_KEY" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SETTING_VALUE" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UPDATED_AT" Type="DateTime" Precision="7" />
+        </EntityType>
+        <EntityType Name="TEACHERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="TEACHER_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MAIN_SUBJECT_ID" Type="Int32" />
+          <Property Name="YEARS_EXPERIENCE" Type="Int32" />
+          <Property Name="DEGREE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SPECIALIZATION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="CLASSES" Relationship="Self.FK_CLASSES_TEACHERS" FromRole="TEACHERS" ToRole="CLASSES" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK_TEACHERS_USERS" FromRole="TEACHERS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="USERS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ROLE_ID" Type="Int32" Nullable="false" />
+          <Property Name="EMAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PASSWORD_HASH" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FULL_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PHONE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ADDRESS" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BIRTH_DATE" Type="DateTime" Precision="0" />
+          <Property Name="AVATAR_URL" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="Boolean" />
+          <Property Name="LAST_LOGIN_AT" Type="DateTime" Precision="7" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="7" />
+          <Property Name="UPDATED_AT" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="ACTIVITY_LOGS" Relationship="Self.FK_ACTIVITY_LOGS_USERS" FromRole="USERS" ToRole="ACTIVITY_LOGS" />
+          <NavigationProperty Name="ASSIGNMENTS" Relationship="Self.FK_ASSIGNMENTS_CREATED_BY" FromRole="USERS" ToRole="ASSIGNMENTS" />
+          <NavigationProperty Name="ATTENDANCE" Relationship="Self.FK_ATTENDANCE_MARKED_BY" FromRole="USERS" ToRole="ATTENDANCE" />
+          <NavigationProperty Name="GRADES" Relationship="Self.FK_GRADES_GRADED_BY" FromRole="USERS" ToRole="GRADES" />
+          <NavigationProperty Name="MATERIALS" Relationship="Self.FK_MATERIALS_UPLOADED_BY" FromRole="USERS" ToRole="MATERIALS" />
+          <NavigationProperty Name="NEWS" Relationship="Self.FK_NEWS_AUTHOR" FromRole="USERS" ToRole="NEWS" />
+          <NavigationProperty Name="NOTIFICATIONS" Relationship="Self.FK_NOTIFICATIONS_USERS" FromRole="USERS" ToRole="NOTIFICATIONS" />
+          <NavigationProperty Name="PAYMENTS" Relationship="Self.FK_PAYMENTS_PROCESSED_BY" FromRole="USERS" ToRole="PAYMENTS" />
+          <NavigationProperty Name="ROLES" Relationship="Self.FK_USERS_ROLES" FromRole="USERS" ToRole="ROLES" />
+          <NavigationProperty Name="STAFF" Relationship="Self.FK_STAFF_USERS" FromRole="USERS" ToRole="STAFF" />
+          <NavigationProperty Name="STUDENTS" Relationship="Self.FK_STUDENTS_USERS" FromRole="USERS" ToRole="STUDENTS" />
+          <NavigationProperty Name="SUBMISSIONS" Relationship="Self.FK_SUBMISSIONS_GRADED_BY" FromRole="USERS" ToRole="SUBMISSIONS" />
+          <NavigationProperty Name="SURVEY_RESPONSES" Relationship="Self.FK_SURVEY_RESPONSES_USERS" FromRole="USERS" ToRole="SURVEY_RESPONSES" />
+          <NavigationProperty Name="SURVEYS" Relationship="Self.FK_SURVEYS_CREATED_BY" FromRole="USERS" ToRole="SURVEYS" />
+          <NavigationProperty Name="TEACHERS" Relationship="Self.FK_TEACHERS_USERS" FromRole="USERS" ToRole="TEACHERS" />
+        </EntityType>
+        <Association Name="FK_ACTIVITY_LOGS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="ACTIVITY_LOGS" Type="Self.ACTIVITY_LOGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ACTIVITY_LOGS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ASSIGNMENTS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1" />
+          <End Role="ASSIGNMENTS" Type="Self.ASSIGNMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ASSIGNMENTS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ASSIGNMENTS_CREATED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="ASSIGNMENTS" Type="Self.ASSIGNMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ASSIGNMENTS">
+              <PropertyRef Name="CREATED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBMISSIONS_ASSIGNMENTS">
+          <End Role="ASSIGNMENTS" Type="Self.ASSIGNMENTS" Multiplicity="1" />
+          <End Role="SUBMISSIONS" Type="Self.SUBMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ASSIGNMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SUBMISSIONS">
+              <PropertyRef Name="ASSIGNMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ATTENDANCE_ENROLLMENTS">
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="1" />
+          <End Role="ATTENDANCE" Type="Self.ATTENDANCE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLLMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ATTENDANCE">
+              <PropertyRef Name="ENROLLMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ATTENDANCE_MARKED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="ATTENDANCE" Type="Self.ATTENDANCE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ATTENDANCE">
+              <PropertyRef Name="MARKED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ATTENDANCE_SESSIONS">
+          <End Role="CLASS_SESSIONS" Type="Self.CLASS_SESSIONS" Multiplicity="1" />
+          <End Role="ATTENDANCE" Type="Self.ATTENDANCE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASS_SESSIONS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ATTENDANCE">
+              <PropertyRef Name="SESSION_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CLASS_SESSIONS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CLASS_SESSIONS" Type="Self.CLASS_SESSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CLASS_SESSIONS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CLASSES_COURSES">
+          <End Role="COURSES" Type="Self.COURSES" Multiplicity="1" />
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COURSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CLASSES">
+              <PropertyRef Name="COURSE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CLASSES_TEACHERS">
+          <End Role="TEACHERS" Type="Self.TEACHERS" Multiplicity="1" />
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEACHERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CLASSES">
+              <PropertyRef Name="TEACHER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ENROLLMENTS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1" />
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ENROLLMENTS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MATERIALS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="1" />
+          <End Role="MATERIALS" Type="Self.MATERIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MATERIALS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEYS_CLASSES">
+          <End Role="CLASSES" Type="Self.CLASSES" Multiplicity="0..1" />
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLASSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEYS">
+              <PropertyRef Name="CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_COURSES_SUBJECTS">
+          <End Role="SUBJECTS" Type="Self.SUBJECTS" Multiplicity="1" />
+          <End Role="COURSES" Type="Self.COURSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SUBJECTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="COURSES">
+              <PropertyRef Name="SUBJECT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEYS_COURSES">
+          <End Role="COURSES" Type="Self.COURSES" Multiplicity="0..1" />
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COURSES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEYS">
+              <PropertyRef Name="COURSE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ENROLLMENTS_STUDENTS">
+          <End Role="STUDENTS" Type="Self.STUDENTS" Multiplicity="1" />
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ENROLLMENTS">
+              <PropertyRef Name="STUDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRADES_ENROLLMENTS">
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="1" />
+          <End Role="GRADES" Type="Self.GRADES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLLMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GRADES">
+              <PropertyRef Name="ENROLLMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PAYMENTS_ENROLLMENTS">
+          <End Role="ENROLLMENTS" Type="Self.ENROLLMENTS" Multiplicity="1" />
+          <End Role="PAYMENTS" Type="Self.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLLMENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="ENROLLMENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GRADES_GRADED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="GRADES" Type="Self.GRADES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GRADES">
+              <PropertyRef Name="GRADED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MATERIALS_UPLOADED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="MATERIALS" Type="Self.MATERIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MATERIALS">
+              <PropertyRef Name="UPLOADED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NEWS_AUTHOR">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="NEWS" Type="Self.NEWS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="NEWS">
+              <PropertyRef Name="AUTHOR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NOTIFICATIONS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NOTIFICATIONS" Type="Self.NOTIFICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="NOTIFICATIONS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PAYMENTS_PROCESSED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="PAYMENTS" Type="Self.PAYMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PAYMENTS">
+              <PropertyRef Name="PROCESSED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_USERS_ROLES">
+          <End Role="ROLES" Type="Self.ROLES" Multiplicity="1" />
+          <End Role="USERS" Type="Self.USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ROLES">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="USERS">
+              <PropertyRef Name="ROLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_STAFF_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="STAFF" Type="Self.STAFF" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="STAFF">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_STUDENTS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="STUDENTS" Type="Self.STUDENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="STUDENTS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBMISSIONS_STUDENTS">
+          <End Role="STUDENTS" Type="Self.STUDENTS" Multiplicity="1" />
+          <End Role="SUBMISSIONS" Type="Self.SUBMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENTS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SUBMISSIONS">
+              <PropertyRef Name="STUDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBMISSIONS_GRADED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="SUBMISSIONS" Type="Self.SUBMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SUBMISSIONS">
+              <PropertyRef Name="GRADED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_QUESTIONS_SURVEYS">
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="SURVEY_QUESTIONS" Type="Self.SURVEY_QUESTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SURVEYS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_QUESTIONS">
+              <PropertyRef Name="SURVEY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_RESPONSES_QUESTIONS">
+          <End Role="SURVEY_QUESTIONS" Type="Self.SURVEY_QUESTIONS" Multiplicity="1" />
+          <End Role="SURVEY_RESPONSES" Type="Self.SURVEY_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SURVEY_QUESTIONS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_RESPONSES">
+              <PropertyRef Name="QUESTION_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_RESPONSES_SURVEYS">
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="1" />
+          <End Role="SURVEY_RESPONSES" Type="Self.SURVEY_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SURVEYS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_RESPONSES">
+              <PropertyRef Name="SURVEY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEY_RESPONSES_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="SURVEY_RESPONSES" Type="Self.SURVEY_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEY_RESPONSES">
+              <PropertyRef Name="RESPONDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SURVEYS_CREATED_BY">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1" />
+          <End Role="SURVEYS" Type="Self.SURVEYS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SURVEYS">
+              <PropertyRef Name="CREATED_BY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TEACHERS_USERS">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TEACHERS" Type="Self.TEACHERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TEACHERS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DMT_EDUCATION_SYSTEMEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACTIVITY_LOGS" EntityType="Self.ACTIVITY_LOGS" />
+          <EntitySet Name="ASSIGNMENTS" EntityType="Self.ASSIGNMENTS" />
+          <EntitySet Name="ATTENDANCE" EntityType="Self.ATTENDANCE" />
+          <EntitySet Name="BACKUP_HISTORY" EntityType="Self.BACKUP_HISTORY" />
+          <EntitySet Name="CLASS_SESSIONS" EntityType="Self.CLASS_SESSIONS" />
+          <EntitySet Name="CLASSES" EntityType="Self.CLASSES" />
+          <EntitySet Name="COURSES" EntityType="Self.COURSES" />
+          <EntitySet Name="ENROLLMENTS" EntityType="Self.ENROLLMENTS" />
+          <EntitySet Name="EXPENSES" EntityType="Self.EXPENSES" />
+          <EntitySet Name="GRADES" EntityType="Self.GRADES" />
+          <EntitySet Name="MATERIALS" EntityType="Self.MATERIALS" />
+          <EntitySet Name="NEWS" EntityType="Self.NEWS" />
+          <EntitySet Name="NOTIFICATIONS" EntityType="Self.NOTIFICATIONS" />
+          <EntitySet Name="PAYMENTS" EntityType="Self.PAYMENTS" />
+          <EntitySet Name="ROLES" EntityType="Self.ROLES" />
+          <EntitySet Name="STAFF" EntityType="Self.STAFF" />
+          <EntitySet Name="STUDENTS" EntityType="Self.STUDENTS" />
+          <EntitySet Name="SUBJECTS" EntityType="Self.SUBJECTS" />
+          <EntitySet Name="SUBMISSIONS" EntityType="Self.SUBMISSIONS" />
+          <EntitySet Name="SURVEY_QUESTIONS" EntityType="Self.SURVEY_QUESTIONS" />
+          <EntitySet Name="SURVEY_RESPONSES" EntityType="Self.SURVEY_RESPONSES" />
+          <EntitySet Name="SURVEYS" EntityType="Self.SURVEYS" />
+          <EntitySet Name="SYSTEM_SETTINGS" EntityType="Self.SYSTEM_SETTINGS" />
+          <EntitySet Name="TEACHERS" EntityType="Self.TEACHERS" />
+          <EntitySet Name="USERS" EntityType="Self.USERS" />
+          <AssociationSet Name="FK_ACTIVITY_LOGS_USERS" Association="Self.FK_ACTIVITY_LOGS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ACTIVITY_LOGS" EntitySet="ACTIVITY_LOGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ASSIGNMENTS_CLASSES" Association="Self.FK_ASSIGNMENTS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="ASSIGNMENTS" EntitySet="ASSIGNMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ASSIGNMENTS_CREATED_BY" Association="Self.FK_ASSIGNMENTS_CREATED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ASSIGNMENTS" EntitySet="ASSIGNMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBMISSIONS_ASSIGNMENTS" Association="Self.FK_SUBMISSIONS_ASSIGNMENTS">
+            <End Role="ASSIGNMENTS" EntitySet="ASSIGNMENTS" />
+            <End Role="SUBMISSIONS" EntitySet="SUBMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ATTENDANCE_ENROLLMENTS" Association="Self.FK_ATTENDANCE_ENROLLMENTS">
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+            <End Role="ATTENDANCE" EntitySet="ATTENDANCE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ATTENDANCE_MARKED_BY" Association="Self.FK_ATTENDANCE_MARKED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ATTENDANCE" EntitySet="ATTENDANCE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ATTENDANCE_SESSIONS" Association="Self.FK_ATTENDANCE_SESSIONS">
+            <End Role="CLASS_SESSIONS" EntitySet="CLASS_SESSIONS" />
+            <End Role="ATTENDANCE" EntitySet="ATTENDANCE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CLASS_SESSIONS_CLASSES" Association="Self.FK_CLASS_SESSIONS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="CLASS_SESSIONS" EntitySet="CLASS_SESSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CLASSES_COURSES" Association="Self.FK_CLASSES_COURSES">
+            <End Role="COURSES" EntitySet="COURSES" />
+            <End Role="CLASSES" EntitySet="CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CLASSES_TEACHERS" Association="Self.FK_CLASSES_TEACHERS">
+            <End Role="TEACHERS" EntitySet="TEACHERS" />
+            <End Role="CLASSES" EntitySet="CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ENROLLMENTS_CLASSES" Association="Self.FK_ENROLLMENTS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MATERIALS_CLASSES" Association="Self.FK_MATERIALS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="MATERIALS" EntitySet="MATERIALS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEYS_CLASSES" Association="Self.FK_SURVEYS_CLASSES">
+            <End Role="CLASSES" EntitySet="CLASSES" />
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_COURSES_SUBJECTS" Association="Self.FK_COURSES_SUBJECTS">
+            <End Role="SUBJECTS" EntitySet="SUBJECTS" />
+            <End Role="COURSES" EntitySet="COURSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEYS_COURSES" Association="Self.FK_SURVEYS_COURSES">
+            <End Role="COURSES" EntitySet="COURSES" />
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ENROLLMENTS_STUDENTS" Association="Self.FK_ENROLLMENTS_STUDENTS">
+            <End Role="STUDENTS" EntitySet="STUDENTS" />
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRADES_ENROLLMENTS" Association="Self.FK_GRADES_ENROLLMENTS">
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+            <End Role="GRADES" EntitySet="GRADES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PAYMENTS_ENROLLMENTS" Association="Self.FK_PAYMENTS_ENROLLMENTS">
+            <End Role="ENROLLMENTS" EntitySet="ENROLLMENTS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GRADES_GRADED_BY" Association="Self.FK_GRADES_GRADED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="GRADES" EntitySet="GRADES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MATERIALS_UPLOADED_BY" Association="Self.FK_MATERIALS_UPLOADED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="MATERIALS" EntitySet="MATERIALS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NEWS_AUTHOR" Association="Self.FK_NEWS_AUTHOR">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="NEWS" EntitySet="NEWS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NOTIFICATIONS_USERS" Association="Self.FK_NOTIFICATIONS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="NOTIFICATIONS" EntitySet="NOTIFICATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PAYMENTS_PROCESSED_BY" Association="Self.FK_PAYMENTS_PROCESSED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="PAYMENTS" EntitySet="PAYMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_USERS_ROLES" Association="Self.FK_USERS_ROLES">
+            <End Role="ROLES" EntitySet="ROLES" />
+            <End Role="USERS" EntitySet="USERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_STAFF_USERS" Association="Self.FK_STAFF_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="STAFF" EntitySet="STAFF" />
+          </AssociationSet>
+          <AssociationSet Name="FK_STUDENTS_USERS" Association="Self.FK_STUDENTS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="STUDENTS" EntitySet="STUDENTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBMISSIONS_STUDENTS" Association="Self.FK_SUBMISSIONS_STUDENTS">
+            <End Role="STUDENTS" EntitySet="STUDENTS" />
+            <End Role="SUBMISSIONS" EntitySet="SUBMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBMISSIONS_GRADED_BY" Association="Self.FK_SUBMISSIONS_GRADED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="SUBMISSIONS" EntitySet="SUBMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_QUESTIONS_SURVEYS" Association="Self.FK_SURVEY_QUESTIONS_SURVEYS">
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+            <End Role="SURVEY_QUESTIONS" EntitySet="SURVEY_QUESTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_RESPONSES_QUESTIONS" Association="Self.FK_SURVEY_RESPONSES_QUESTIONS">
+            <End Role="SURVEY_QUESTIONS" EntitySet="SURVEY_QUESTIONS" />
+            <End Role="SURVEY_RESPONSES" EntitySet="SURVEY_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_RESPONSES_SURVEYS" Association="Self.FK_SURVEY_RESPONSES_SURVEYS">
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+            <End Role="SURVEY_RESPONSES" EntitySet="SURVEY_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEY_RESPONSES_USERS" Association="Self.FK_SURVEY_RESPONSES_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="SURVEY_RESPONSES" EntitySet="SURVEY_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SURVEYS_CREATED_BY" Association="Self.FK_SURVEYS_CREATED_BY">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="SURVEYS" EntitySet="SURVEYS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TEACHERS_USERS" Association="Self.FK_TEACHERS_USERS">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="TEACHERS" EntitySet="TEACHERS" />
+          </AssociationSet>
+          <FunctionImport Name="sp_BackupDatabase">
+            <Parameter Name="backup_path" Mode="In" Type="String" />
+            <Parameter Name="backup_type" Mode="In" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_BulkMarkAttendance">
+            <Parameter Name="session_id" Mode="In" Type="Int32" />
+            <Parameter Name="attendance_data" Mode="In" Type="String" />
+            <Parameter Name="marked_by" Mode="In" Type="Int32" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CreateUser">
+            <Parameter Name="role_id" Mode="In" Type="Int32" />
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="password_hash" Mode="In" Type="String" />
+            <Parameter Name="full_name" Mode="In" Type="String" />
+            <Parameter Name="phone" Mode="In" Type="String" />
+            <Parameter Name="address" Mode="In" Type="String" />
+            <Parameter Name="birth_date" Mode="In" Type="DateTime" />
+            <Parameter Name="user_id" Mode="InOut" Type="Int32" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DropEnrollment">
+            <Parameter Name="enrollment_id" Mode="In" Type="Int32" />
+            <Parameter Name="reason" Mode="In" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EnrollStudent">
+            <Parameter Name="class_id" Mode="In" Type="Int32" />
+            <Parameter Name="student_id" Mode="In" Type="Int32" />
+            <Parameter Name="total_fee" Mode="In" Type="Decimal" />
+            <Parameter Name="discount_percent" Mode="In" Type="Decimal" />
+            <Parameter Name="notes" Mode="In" Type="String" />
+            <Parameter Name="enrollment_id" Mode="InOut" Type="Int32" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetClassReport" ReturnType="Collection(DMT_EDUCATION_SYSTEMModel.sp_GetClassReport_Result)">
+          <Parameter Name="class_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetStudentReport" ReturnType="Collection(DMT_EDUCATION_SYSTEMModel.sp_GetStudentReport_Result)">
+          <Parameter Name="student_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetSystemOverview" ReturnType="Collection(DMT_EDUCATION_SYSTEMModel.sp_GetSystemOverview_Result)" />
+          <FunctionImport Name="sp_GetTeachers_Filter" ReturnType="Collection(DMT_EDUCATION_SYSTEMModel.sp_GetTeachers_Filter_Result)">
+            <Parameter Name="Page" Mode="In" Type="Int32" />
+            <Parameter Name="Limit" Mode="In" Type="Int32" />
+            <Parameter Name="Search" Mode="In" Type="String" />
+            <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ProcessPayment">
+            <Parameter Name="enrollment_id" Mode="In" Type="Int32" />
+            <Parameter Name="amount" Mode="In" Type="Decimal" />
+            <Parameter Name="payment_method" Mode="In" Type="String" />
+            <Parameter Name="transaction_id" Mode="In" Type="String" />
+            <Parameter Name="notes" Mode="In" Type="String" />
+            <Parameter Name="processed_by" Mode="In" Type="Int32" />
+            <Parameter Name="payment_id" Mode="InOut" Type="Int32" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_RefundPayment">
+            <Parameter Name="payment_id" Mode="In" Type="Int32" />
+            <Parameter Name="refund_amount" Mode="In" Type="Decimal" />
+            <Parameter Name="refund_reason" Mode="In" Type="String" />
+            <Parameter Name="processed_by" Mode="In" Type="Int32" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_RegisterStudent">
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="password_hash" Mode="In" Type="String" />
+            <Parameter Name="full_name" Mode="In" Type="String" />
+            <Parameter Name="phone" Mode="In" Type="String" />
+            <Parameter Name="address" Mode="In" Type="String" />
+            <Parameter Name="birth_date" Mode="In" Type="DateTime" />
+            <Parameter Name="school_level" Mode="In" Type="String" />
+            <Parameter Name="parent_name" Mode="In" Type="String" />
+            <Parameter Name="parent_phone" Mode="In" Type="String" />
+            <Parameter Name="parent_email" Mode="In" Type="String" />
+            <Parameter Name="student_id" Mode="InOut" Type="Int32" />
+            <Parameter Name="student_code" Mode="InOut" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_RegisterTeacher">
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="password_hash" Mode="In" Type="String" />
+            <Parameter Name="full_name" Mode="In" Type="String" />
+            <Parameter Name="phone" Mode="In" Type="String" />
+            <Parameter Name="address" Mode="In" Type="String" />
+            <Parameter Name="birth_date" Mode="In" Type="DateTime" />
+            <Parameter Name="main_subject_id" Mode="In" Type="Int32" />
+            <Parameter Name="years_experience" Mode="In" Type="Int32" />
+            <Parameter Name="degree" Mode="In" Type="String" />
+            <Parameter Name="specialization" Mode="In" Type="String" />
+            <Parameter Name="teacher_id" Mode="InOut" Type="Int32" />
+            <Parameter Name="teacher_code" Mode="InOut" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_RestoreDatabase">
+            <Parameter Name="backup_file" Mode="In" Type="String" />
+            <Parameter Name="restore_type" Mode="In" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_BackupDatabaseAndRestore">
+            <Parameter Name="backup_path" Mode="In" Type="String" />
+            <Parameter Name="backup_type" Mode="In" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_BackupDatabaseAndRestore1">
+            <Parameter Name="backup_path" Mode="In" Type="String" />
+            <Parameter Name="backup_type" Mode="In" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_BackupDatabaseAndRestoreNew">
+            <Parameter Name="backup_path" Mode="In" Type="String" />
+            <Parameter Name="backup_type" Mode="In" Type="String" />
+            <Parameter Name="error_message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CreateClass">
+            <Parameter Name="CourseId" Mode="In" Type="Int32" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="TeacherId" Mode="In" Type="Int32" />
+            <Parameter Name="Capacity" Mode="In" Type="Int32" />
+            <Parameter Name="StartDate" Mode="In" Type="DateTime" />
+            <Parameter Name="EndDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ScheduleDays" Mode="In" Type="String" />
+            <Parameter Name="ScheduleTime" Mode="In" Type="String" />
+            <Parameter Name="Classroom" Mode="In" Type="String" />
+            <Parameter Name="Message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DeleteClass">
+            <Parameter Name="ClassId" Mode="In" Type="Int32" />
+            <Parameter Name="Message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_UpdateClass">
+            <Parameter Name="ClassId" Mode="In" Type="Int32" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="TeacherId" Mode="In" Type="Int32" />
+            <Parameter Name="Capacity" Mode="In" Type="Int32" />
+            <Parameter Name="Classroom" Mode="In" Type="String" />
+            <Parameter Name="Status" Mode="In" Type="String" />
+            <Parameter Name="Message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="fn_GetTopPopularClasses" IsComposable="true" ReturnType="Collection(DMT_EDUCATION_SYSTEMModel.fn_GetTopPopularClasses_Result)">
+          <Parameter Name="TopN" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="sp_GetClassReport_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="CODE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="255" />
+          <Property Type="Int32" Name="CAPACITY" Nullable="true" />
+          <Property Type="Int32" Name="CURRENT_STUDENTS" Nullable="true" />
+          <Property Type="String" Name="STATUS" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="course_name" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="TEACHER_CODE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="teacher_name" Nullable="false" MaxLength="255" />
+        </ComplexType>
+        <ComplexType Name="sp_GetStudentReport_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="STUDENT_CODE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="FULL_NAME" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="EMAIL" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="SCHOOL_LEVEL" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="sp_GetSystemOverview_Result">
+          <Property Type="String" Name="report_type" Nullable="false" MaxLength="17" />
+          <Property Type="Int32" Name="total_active_users" Nullable="true" />
+          <Property Type="Int32" Name="total_students" Nullable="true" />
+          <Property Type="Int32" Name="total_teachers" Nullable="true" />
+          <Property Type="Int32" Name="active_classes" Nullable="true" />
+          <Property Type="Int32" Name="active_enrollments" Nullable="true" />
+          <Property Type="Decimal" Name="revenue_this_year" Nullable="true" Precision="38" Scale="2" />
+          <Property Type="Decimal" Name="revenue_this_month" Nullable="true" Precision="38" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="sp_GetTeachers_Filter_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="TEACHER_CODE" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="MAIN_SUBJECT_ID" Nullable="true" />
+          <Property Type="Int32" Name="YEARS_EXPERIENCE" Nullable="true" />
+          <Property Type="String" Name="DEGREE" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="SPECIALIZATION" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="CREATED_AT" Nullable="true" />
+          <Property Type="String" Name="FULL_NAME" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="EMAIL" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="PHONE" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="ADDRESS" Nullable="true" />
+          <Property Type="DateTime" Name="BIRTH_DATE" Nullable="true" />
+          <Property Type="Boolean" Name="STATUS" Nullable="true" />
+          <Property Type="Int32" Name="SUBJECT_ID" Nullable="true" />
+          <Property Type="String" Name="SUBJECT_NAME" Nullable="true" MaxLength="120" />
+          <Property Type="String" Name="SUBJECT_CODE" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="TotalCount" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="fn_GetTopPopularClasses_Result">
+          <Property Type="String" Name="CODE" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="TeacherName" Nullable="false" MaxLength="255" />
+          <Property Type="Int32" Name="CURRENT_STUDENTS" Nullable="true" />
+          <Property Type="Int32" Name="CAPACITY" Nullable="true" />
+          <Property Type="Decimal" Name="FillRate" Nullable="true" Precision="20" Scale="13" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DMT_EDUCATION_SYSTEMModelStoreContainer" CdmEntityContainer="DMT_EDUCATION_SYSTEMEntities">
+          <EntitySetMapping Name="ACTIVITY_LOGS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.ACTIVITY_LOGS">
+              <MappingFragment StoreEntitySet="ACTIVITY_LOGS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="ACTION" ColumnName="ACTION" />
+                <ScalarProperty Name="ENTITY_TYPE" ColumnName="ENTITY_TYPE" />
+                <ScalarProperty Name="ENTITY_ID" ColumnName="ENTITY_ID" />
+                <ScalarProperty Name="DETAILS" ColumnName="DETAILS" />
+                <ScalarProperty Name="IP_ADDRESS" ColumnName="IP_ADDRESS" />
+                <ScalarProperty Name="USER_AGENT" ColumnName="USER_AGENT" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ASSIGNMENTS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.ASSIGNMENTS">
+              <MappingFragment StoreEntitySet="ASSIGNMENTS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CLASS_ID" ColumnName="CLASS_ID" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DUE_DATE" ColumnName="DUE_DATE" />
+                <ScalarProperty Name="MAX_SCORE" ColumnName="MAX_SCORE" />
+                <ScalarProperty Name="ASSIGNMENT_TYPE" ColumnName="ASSIGNMENT_TYPE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATTENDANCE">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.ATTENDANCE">
+              <MappingFragment StoreEntitySet="ATTENDANCE">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SESSION_ID" ColumnName="SESSION_ID" />
+                <ScalarProperty Name="ENROLLMENT_ID" ColumnName="ENROLLMENT_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="CHECK_IN_TIME" ColumnName="CHECK_IN_TIME" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="MARKED_BY" ColumnName="MARKED_BY" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BACKUP_HISTORY">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.BACKUP_HISTORY">
+              <MappingFragment StoreEntitySet="BACKUP_HISTORY">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="BACKUP_NAME" ColumnName="BACKUP_NAME" />
+                <ScalarProperty Name="BACKUP_PATH" ColumnName="BACKUP_PATH" />
+                <ScalarProperty Name="BACKUP_SIZE" ColumnName="BACKUP_SIZE" />
+                <ScalarProperty Name="BACKUP_TYPE" ColumnName="BACKUP_TYPE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="STARTED_AT" ColumnName="STARTED_AT" />
+                <ScalarProperty Name="COMPLETED_AT" ColumnName="COMPLETED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLASS_SESSIONS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.CLASS_SESSIONS">
+              <MappingFragment StoreEntitySet="CLASS_SESSIONS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CLASS_ID" ColumnName="CLASS_ID" />
+                <ScalarProperty Name="SESSION_NUMBER" ColumnName="SESSION_NUMBER" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="SESSION_DATE" ColumnName="SESSION_DATE" />
+                <ScalarProperty Name="START_TIME" ColumnName="START_TIME" />
+                <ScalarProperty Name="END_TIME" ColumnName="END_TIME" />
+                <ScalarProperty Name="CONTENT" ColumnName="CONTENT" />
+                <ScalarProperty Name="HOMEWORK" ColumnName="HOMEWORK" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLASSES">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.CLASSES">
+              <MappingFragment StoreEntitySet="CLASSES">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="COURSE_ID" ColumnName="COURSE_ID" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TEACHER_ID" ColumnName="TEACHER_ID" />
+                <ScalarProperty Name="CAPACITY" ColumnName="CAPACITY" />
+                <ScalarProperty Name="CURRENT_STUDENTS" ColumnName="CURRENT_STUDENTS" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+                <ScalarProperty Name="SCHEDULE_DAYS" ColumnName="SCHEDULE_DAYS" />
+                <ScalarProperty Name="SCHEDULE_TIME" ColumnName="SCHEDULE_TIME" />
+                <ScalarProperty Name="CLASSROOM" ColumnName="CLASSROOM" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COURSES">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.COURSES">
+              <MappingFragment StoreEntitySet="COURSES">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SUBJECT_ID" ColumnName="SUBJECT_ID" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DURATION_WEEKS" ColumnName="DURATION_WEEKS" />
+                <ScalarProperty Name="TOTAL_SESSIONS" ColumnName="TOTAL_SESSIONS" />
+                <ScalarProperty Name="PRICE" ColumnName="PRICE" />
+                <ScalarProperty Name="LEVEL" ColumnName="LEVEL" />
+                <ScalarProperty Name="IS_ACTIVE" ColumnName="IS_ACTIVE" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ENROLLMENTS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.ENROLLMENTS">
+              <MappingFragment StoreEntitySet="ENROLLMENTS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CLASS_ID" ColumnName="CLASS_ID" />
+                <ScalarProperty Name="STUDENT_ID" ColumnName="STUDENT_ID" />
+                <ScalarProperty Name="ENROLLMENT_DATE" ColumnName="ENROLLMENT_DATE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="PAYMENT_STATUS" ColumnName="PAYMENT_STATUS" />
+                <ScalarProperty Name="TOTAL_FEE" ColumnName="TOTAL_FEE" />
+                <ScalarProperty Name="PAID_AMOUNT" ColumnName="PAID_AMOUNT" />
+                <ScalarProperty Name="DISCOUNT_PERCENT" ColumnName="DISCOUNT_PERCENT" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EXPENSES">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.EXPENSES">
+              <MappingFragment StoreEntitySet="EXPENSES">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="EXPENSE_CODE" ColumnName="EXPENSE_CODE" />
+                <ScalarProperty Name="EXPENSE_DATE" ColumnName="EXPENSE_DATE" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="APPROVED_BY" ColumnName="APPROVED_BY" />
+                <ScalarProperty Name="RECEIPT_NUMBER" ColumnName="RECEIPT_NUMBER" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+                <ScalarProperty Name="UPDATED_AT" ColumnName="UPDATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GRADES">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.GRADES">
+              <MappingFragment StoreEntitySet="GRADES">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ENROLLMENT_ID" ColumnName="ENROLLMENT_ID" />
+                <ScalarProperty Name="GRADE_TYPE" ColumnName="GRADE_TYPE" />
+                <ScalarProperty Name="SCORE" ColumnName="SCORE" />
+                <ScalarProperty Name="MAX_SCORE" ColumnName="MAX_SCORE" />
+                <ScalarProperty Name="WEIGHT" ColumnName="WEIGHT" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="GRADED_BY" ColumnName="GRADED_BY" />
+                <ScalarProperty Name="GRADED_AT" ColumnName="GRADED_AT" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MATERIALS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.MATERIALS">
+              <MappingFragment StoreEntitySet="MATERIALS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CLASS_ID" ColumnName="CLASS_ID" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FILE_URL" ColumnName="FILE_URL" />
+                <ScalarProperty Name="FILE_TYPE" ColumnName="FILE_TYPE" />
+                <ScalarProperty Name="FILE_SIZE" ColumnName="FILE_SIZE" />
+                <ScalarProperty Name="UPLOADED_BY" ColumnName="UPLOADED_BY" />
+                <ScalarProperty Name="IS_PUBLIC" ColumnName="IS_PUBLIC" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NEWS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.NEWS">
+              <MappingFragment StoreEntitySet="NEWS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="EXCERPT" ColumnName="EXCERPT" />
+                <ScalarProperty Name="CONTENT" ColumnName="CONTENT" />
+                <ScalarProperty Name="IMAGE_URL" ColumnName="IMAGE_URL" />
+                <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="IS_FEATURED" ColumnName="IS_FEATURED" />
+                <ScalarProperty Name="AUTHOR_ID" ColumnName="AUTHOR_ID" />
+                <ScalarProperty Name="PUBLISHED_AT" ColumnName="PUBLISHED_AT" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+                <ScalarProperty Name="UPDATED_AT" ColumnName="UPDATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NOTIFICATIONS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.NOTIFICATIONS">
+              <MappingFragment StoreEntitySet="NOTIFICATIONS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="MESSAGE" ColumnName="MESSAGE" />
+                <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+                <ScalarProperty Name="IS_READ" ColumnName="IS_READ" />
+                <ScalarProperty Name="ACTION_LINK" ColumnName="ACTION_LINK" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYMENTS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.PAYMENTS">
+              <MappingFragment StoreEntitySet="PAYMENTS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="PAYMENT_CODE" ColumnName="PAYMENT_CODE" />
+                <ScalarProperty Name="ENROLLMENT_ID" ColumnName="ENROLLMENT_ID" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="PAYMENT_DATE" ColumnName="PAYMENT_DATE" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="TRANSACTION_ID" ColumnName="TRANSACTION_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="RECEIPT_NUMBER" ColumnName="RECEIPT_NUMBER" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PAYMENT_DETAILS" ColumnName="PAYMENT_DETAILS" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="PROCESSED_BY" ColumnName="PROCESSED_BY" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+                <ScalarProperty Name="UPDATED_AT" ColumnName="UPDATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ROLES">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.ROLES">
+              <MappingFragment StoreEntitySet="ROLES">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STAFF">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.STAFF">
+              <MappingFragment StoreEntitySet="STAFF">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="STAFF_CODE" ColumnName="STAFF_CODE" />
+                <ScalarProperty Name="DEPARTMENT" ColumnName="DEPARTMENT" />
+                <ScalarProperty Name="POSITION" ColumnName="POSITION" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENTS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.STUDENTS">
+              <MappingFragment StoreEntitySet="STUDENTS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="STUDENT_CODE" ColumnName="STUDENT_CODE" />
+                <ScalarProperty Name="SCHOOL_LEVEL" ColumnName="SCHOOL_LEVEL" />
+                <ScalarProperty Name="PARENT_NAME" ColumnName="PARENT_NAME" />
+                <ScalarProperty Name="PARENT_PHONE" ColumnName="PARENT_PHONE" />
+                <ScalarProperty Name="PARENT_EMAIL" ColumnName="PARENT_EMAIL" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SUBJECTS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.SUBJECTS">
+              <MappingFragment StoreEntitySet="SUBJECTS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="IS_ACTIVE" ColumnName="IS_ACTIVE" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SUBMISSIONS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.SUBMISSIONS">
+              <MappingFragment StoreEntitySet="SUBMISSIONS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ASSIGNMENT_ID" ColumnName="ASSIGNMENT_ID" />
+                <ScalarProperty Name="STUDENT_ID" ColumnName="STUDENT_ID" />
+                <ScalarProperty Name="SUBMISSION_DATE" ColumnName="SUBMISSION_DATE" />
+                <ScalarProperty Name="CONTENT" ColumnName="CONTENT" />
+                <ScalarProperty Name="ATTACHMENT_URL" ColumnName="ATTACHMENT_URL" />
+                <ScalarProperty Name="SCORE" ColumnName="SCORE" />
+                <ScalarProperty Name="FEEDBACK" ColumnName="FEEDBACK" />
+                <ScalarProperty Name="GRADED_BY" ColumnName="GRADED_BY" />
+                <ScalarProperty Name="GRADED_AT" ColumnName="GRADED_AT" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SURVEY_QUESTIONS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.SURVEY_QUESTIONS">
+              <MappingFragment StoreEntitySet="SURVEY_QUESTIONS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SURVEY_ID" ColumnName="SURVEY_ID" />
+                <ScalarProperty Name="QUESTION_TEXT" ColumnName="QUESTION_TEXT" />
+                <ScalarProperty Name="QUESTION_TYPE" ColumnName="QUESTION_TYPE" />
+                <ScalarProperty Name="OPTIONS" ColumnName="OPTIONS" />
+                <ScalarProperty Name="IS_REQUIRED" ColumnName="IS_REQUIRED" />
+                <ScalarProperty Name="QUESTION_ORDER" ColumnName="QUESTION_ORDER" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SURVEY_RESPONSES">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.SURVEY_RESPONSES">
+              <MappingFragment StoreEntitySet="SURVEY_RESPONSES">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SURVEY_ID" ColumnName="SURVEY_ID" />
+                <ScalarProperty Name="QUESTION_ID" ColumnName="QUESTION_ID" />
+                <ScalarProperty Name="RESPONDENT_ID" ColumnName="RESPONDENT_ID" />
+                <ScalarProperty Name="ANSWER_TEXT" ColumnName="ANSWER_TEXT" />
+                <ScalarProperty Name="ANSWER_RATING" ColumnName="ANSWER_RATING" />
+                <ScalarProperty Name="SUBMITTED_AT" ColumnName="SUBMITTED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SURVEYS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.SURVEYS">
+              <MappingFragment StoreEntitySet="SURVEYS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="TARGET_TYPE" ColumnName="TARGET_TYPE" />
+                <ScalarProperty Name="CLASS_ID" ColumnName="CLASS_ID" />
+                <ScalarProperty Name="COURSE_ID" ColumnName="COURSE_ID" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+                <ScalarProperty Name="IS_ACTIVE" ColumnName="IS_ACTIVE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYSTEM_SETTINGS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.SYSTEM_SETTINGS">
+              <MappingFragment StoreEntitySet="SYSTEM_SETTINGS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SETTING_KEY" ColumnName="SETTING_KEY" />
+                <ScalarProperty Name="SETTING_VALUE" ColumnName="SETTING_VALUE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="UPDATED_AT" ColumnName="UPDATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEACHERS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.TEACHERS">
+              <MappingFragment StoreEntitySet="TEACHERS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="TEACHER_CODE" ColumnName="TEACHER_CODE" />
+                <ScalarProperty Name="MAIN_SUBJECT_ID" ColumnName="MAIN_SUBJECT_ID" />
+                <ScalarProperty Name="YEARS_EXPERIENCE" ColumnName="YEARS_EXPERIENCE" />
+                <ScalarProperty Name="DEGREE" ColumnName="DEGREE" />
+                <ScalarProperty Name="SPECIALIZATION" ColumnName="SPECIALIZATION" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="USERS">
+            <EntityTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.USERS">
+              <MappingFragment StoreEntitySet="USERS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ROLE_ID" ColumnName="ROLE_ID" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="PASSWORD_HASH" ColumnName="PASSWORD_HASH" />
+                <ScalarProperty Name="FULL_NAME" ColumnName="FULL_NAME" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="AVATAR_URL" ColumnName="AVATAR_URL" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="LAST_LOGIN_AT" ColumnName="LAST_LOGIN_AT" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+                <ScalarProperty Name="UPDATED_AT" ColumnName="UPDATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_BackupDatabase" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_BackupDatabase" />
+          <FunctionImportMapping FunctionImportName="sp_BulkMarkAttendance" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_BulkMarkAttendance" />
+          <FunctionImportMapping FunctionImportName="sp_CreateUser" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_CreateUser" />
+          <FunctionImportMapping FunctionImportName="sp_DropEnrollment" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_DropEnrollment" />
+          <FunctionImportMapping FunctionImportName="sp_EnrollStudent" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_EnrollStudent" />
+          <FunctionImportMapping FunctionImportName="sp_GetClassReport" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_GetClassReport">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.sp_GetClassReport_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="CAPACITY" ColumnName="CAPACITY" />
+                <ScalarProperty Name="CURRENT_STUDENTS" ColumnName="CURRENT_STUDENTS" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="course_name" ColumnName="course_name" />
+                <ScalarProperty Name="TEACHER_CODE" ColumnName="TEACHER_CODE" />
+                <ScalarProperty Name="teacher_name" ColumnName="teacher_name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetStudentReport" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_GetStudentReport">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.sp_GetStudentReport_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="STUDENT_CODE" ColumnName="STUDENT_CODE" />
+                <ScalarProperty Name="FULL_NAME" ColumnName="FULL_NAME" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="SCHOOL_LEVEL" ColumnName="SCHOOL_LEVEL" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetSystemOverview" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_GetSystemOverview">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.sp_GetSystemOverview_Result">
+                <ScalarProperty Name="report_type" ColumnName="report_type" />
+                <ScalarProperty Name="total_active_users" ColumnName="total_active_users" />
+                <ScalarProperty Name="total_students" ColumnName="total_students" />
+                <ScalarProperty Name="total_teachers" ColumnName="total_teachers" />
+                <ScalarProperty Name="active_classes" ColumnName="active_classes" />
+                <ScalarProperty Name="active_enrollments" ColumnName="active_enrollments" />
+                <ScalarProperty Name="revenue_this_year" ColumnName="revenue_this_year" />
+                <ScalarProperty Name="revenue_this_month" ColumnName="revenue_this_month" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetTeachers_Filter" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_GetTeachers_Filter">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.sp_GetTeachers_Filter_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TEACHER_CODE" ColumnName="TEACHER_CODE" />
+                <ScalarProperty Name="MAIN_SUBJECT_ID" ColumnName="MAIN_SUBJECT_ID" />
+                <ScalarProperty Name="YEARS_EXPERIENCE" ColumnName="YEARS_EXPERIENCE" />
+                <ScalarProperty Name="DEGREE" ColumnName="DEGREE" />
+                <ScalarProperty Name="SPECIALIZATION" ColumnName="SPECIALIZATION" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+                <ScalarProperty Name="FULL_NAME" ColumnName="FULL_NAME" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="SUBJECT_ID" ColumnName="SUBJECT_ID" />
+                <ScalarProperty Name="SUBJECT_NAME" ColumnName="SUBJECT_NAME" />
+                <ScalarProperty Name="SUBJECT_CODE" ColumnName="SUBJECT_CODE" />
+                <ScalarProperty Name="TotalCount" ColumnName="TotalCount" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ProcessPayment" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_ProcessPayment" />
+          <FunctionImportMapping FunctionImportName="sp_RefundPayment" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_RefundPayment" />
+          <FunctionImportMapping FunctionImportName="sp_RegisterStudent" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_RegisterStudent" />
+          <FunctionImportMapping FunctionImportName="sp_RegisterTeacher" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_RegisterTeacher" />
+          <FunctionImportMapping FunctionImportName="sp_RestoreDatabase" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_RestoreDatabase" />
+          <FunctionImportMapping FunctionImportName="sp_BackupDatabaseAndRestore" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_BackupDatabaseAndRestore" />
+          <FunctionImportMapping FunctionImportName="sp_BackupDatabaseAndRestore1" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_BackupDatabaseAndRestore1" />
+          <FunctionImportMapping FunctionImportName="sp_BackupDatabaseAndRestoreNew" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_BackupDatabaseAndRestoreNew" />
+          <FunctionImportMapping FunctionImportName="sp_CreateClass" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_CreateClass" />
+          <FunctionImportMapping FunctionImportName="sp_DeleteClass" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_DeleteClass" />
+          <FunctionImportMapping FunctionImportName="sp_UpdateClass" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.sp_UpdateClass" />
+          <FunctionImportMapping FunctionImportName="fn_GetTopPopularClasses" FunctionName="DMT_EDUCATION_SYSTEMModel.Store.fn_GetTopPopularClasses">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DMT_EDUCATION_SYSTEMModel.fn_GetTopPopularClasses_Result">
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TeacherName" ColumnName="TeacherName" />
+                <ScalarProperty Name="CURRENT_STUDENTS" ColumnName="CURRENT_STUDENTS" />
+                <ScalarProperty Name="CAPACITY" ColumnName="CAPACITY" />
+                <ScalarProperty Name="FillRate" ColumnName="FillRate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

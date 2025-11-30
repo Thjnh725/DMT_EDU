@@ -1,0 +1,110 @@
+﻿@model DMT_EDUCATION.Models.CLASSES
+
+@{
+    ViewBag.Title = "Thêm lớp học mới";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-dark">Thêm lớp học mới</h4>
+        <a href="/Admin/Classes" class="btn btn-light border"><i class="fas fa-arrow-left me-2"></i>Quay lại</a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i> @ViewBag.Error</div>
+            }
+
+            <form action="/Admin/CreateClass" method="post">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h6 class="text-primary fw-bold mb-3">THÔNG TIN CƠ BẢN</h6>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên lớp học <span class="text-danger">*</span></label>
+                            <input type="text" name="NAME" class="form-control" required placeholder="VD: Toán 10 Nâng cao">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Khóa học</label>
+                                @Html.DropDownList("COURSE_ID", null, "--- Chọn khóa học ---", new { @class = "form-select", required = "true" })
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Giáo viên</label>
+                                @Html.DropDownList("TEACHER_ID", null, "--- Chọn giáo viên ---", new { @class = "form-select", required = "true" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Phòng học</label>
+                                <input type="text" name="CLASSROOM" class="form-control" placeholder="VD: P.101">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Sĩ số tối đa</label>
+                                <input type="number" name="CAPACITY" class="form-control" value="25" min="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h6 class="text-primary fw-bold mb-3">THỜI GIAN & LỊCH HỌC</h6>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Ngày bắt đầu</label>
+                                <input type="date" name="START_DATE" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Ngày kết thúc</label>
+                                <input type="date" name="END_DATE" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ca học (Giờ)</label>
+                            <input type="text" name="SCHEDULE_TIME" class="form-control" placeholder="VD: 18:00 - 20:00">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold d-block">Chọn ngày học:</label>
+                            <div class="btn-group w-100" role="group">
+                                <input type="checkbox" class="btn-check" name="selectedDays" id="t2" value="MONDAY">
+                                <label class="btn btn-outline-secondary" for="t2">T2</label>
+
+                                <input type="checkbox" class="btn-check" name="selectedDays" id="t3" value="TUESDAY">
+                                <label class="btn btn-outline-secondary" for="t3">T3</label>
+
+                                <input type="checkbox" class="btn-check" name="selectedDays" id="t4" value="WEDNESDAY">
+                                <label class="btn btn-outline-secondary" for="t4">T4</label>
+
+                                <input type="checkbox" class="btn-check" name="selectedDays" id="t5" value="THURSDAY">
+                                <label class="btn btn-outline-secondary" for="t5">T5</label>
+
+                                <input type="checkbox" class="btn-check" name="selectedDays" id="t6" value="FRIDAY">
+                                <label class="btn btn-outline-secondary" for="t6">T6</label>
+
+                                <input type="checkbox" class="btn-check" name="selectedDays" id="t7" value="SATURDAY">
+                                <label class="btn btn-outline-secondary" for="t7">T7</label>
+
+                                <input type="checkbox" class="btn-check" name="selectedDays" id="cn" value="SUNDAY">
+                                <label class="btn btn-outline-secondary" for="cn">CN</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-end mt-4 pt-3 border-top">
+                    <button type="submit" class="btn btn-success fw-bold px-5 py-2">
+                        <i class="fas fa-plus-circle me-2"></i> Xác nhận tạo lớp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
